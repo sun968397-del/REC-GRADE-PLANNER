@@ -4,7 +4,8 @@
   const MAX = {cat1:75,cat2:75,quizzes:50,labInternal:75,modelLab:25,eseTheory:100,eseLab:100};
   const COMPONENTS = {
     TO:["cat1","cat2","quizzes","eseTheory"],
-    LOT:["cat1","cat2","quizzes","labInternal","modelLab","eseTheory","eseLab"]
+    LOT:["cat1","cat2","quizzes","labInternal","modelLab","eseTheory","eseLab"],
+    ZCP:["cat1","cat2","quizzes"]
   };
   const LABELS = {
     cat1:["CAT 1","Theory assessment"],
@@ -73,12 +74,13 @@
   ];
   const samples = {
     TO:{cat1:72,cat2:70,quizzes:46,eseTheory:94},
-    LOT:{cat1:72,cat2:68,quizzes:45,labInternal:68,modelLab:22,eseTheory:90,eseLab:93}
+    LOT:{cat1:72,cat2:68,quizzes:45,labInternal:68,modelLab:22,eseTheory:90,eseLab:93},
+    ZCP:{cat1:72,cat2:70,quizzes:46}
   };
   const TARGETS = {"S":91,"A+":81,A:71,"B+":66,B:61,"C+":56,C:50};
   const GRADES = ["S","A+","A","B+","B","C+","C","U"];
   const REC_GRADE_POINTS = Object.freeze({S:"10","A+":"9",A:"8","B+":"7",B:"6.5","C+":"6",C:"5",U:"0"});
-  const state = {type:"TO",marks:{TO:{},LOT:{}},absent:{TO:false,LOT:false},invalid:new Set()};
+  const state = {type:"TO",marks:{TO:{},LOT:{},ZCP:{}},absent:{TO:false,LOT:false,ZCP:false},invalid:new Set()};
   const gpa = {
     points:{...REC_GRADE_POINTS},
     scaleMax:"10",
@@ -105,6 +107,10 @@
   }
   function calculate(marks,type) {
     const value=key=>Number(marks[key]||0);
+    if(type==="ZCP") {
+      const assessment=value("cat1")+value("cat2")+value("quizzes");
+      return {assessment,internal:assessment/2,external:0,total:assessment/2};
+    }
     if(type==="LOT") {
       const theoryInternal=(value("cat1")+value("cat2")+value("quizzes"))/200*25;
       const labInternal=(value("labInternal")+value("modelLab"))/100*25;
@@ -118,11 +124,14 @@
   }
   function renderFields() {
     const isLab=state.type==="LOT";
+    const isZeroCredit=state.type==="ZCP";
     $("#absent").checked=isAbsent();
     const groups=isLab?[
       {title:"Theory assessment",hint:"Internal · 25 marks",fields:["cat1","cat2","quizzes"]},
       {title:"Laboratory assessment",hint:"Internal · 25 marks",fields:["labInternal","modelLab"]},
       {title:"End-semester examination",hint:"External · 50 marks",fields:["eseTheory","eseLab"]}
+    ]:isZeroCredit?[
+      {title:"Zero credit paper assessment",hint:"CAT 1 (75) + CAT 2 (75) + quizzes (50) · 200 marks",fields:["cat1","cat2","quizzes"]}
     ]:[
       {title:"Theory assessment",hint:"Internal · 40 marks",fields:["cat1","cat2","quizzes"]},
       {title:"End-semester examination",hint:"External · 60 marks",fields:["eseTheory"]}
@@ -139,7 +148,15 @@
       </section>`).join("");
     $("#type-description").textContent=isLab
       ?"Theory internal /25 + laboratory internal /25 + end-semester theory /25 + lab /25"
-      :"Theory assessment · internal /40 + end-semester theory /60";
+      :isZeroCredit
+        ?"CAT 1 /75 + CAT 2 /75 + quizzes /50 = 200 marks, converted to /100 by dividing by 2"
+        :"Theory assessment · internal /40 + end-semester theory /60";
+    $("#internal-label").textContent=isZeroCredit?"CAT 1 + CAT 2 + quizzes / 200":"Internal marks";
+    $("#external-label").textContent=isZeroCredit?"Converted marks / 100":"End-semester marks";
+    $("#scale-description").textContent=isZeroCredit
+      ?"Your grade is based on the converted total; no ESE minimum applies."
+      :"Your grade is based on your final total and ESE minimum marks.";
+    $("#u-grade-note").textContent=isZeroCredit?"Below 50":"Below 50 or ESE below 45";
   }
   function renderSubjectOptions(semester="all",selected="") {
     const picker=$("#subject-picker");
@@ -199,17 +216,21 @@
       return;
     }
     const result=calculate(currentMarks(),state.type);
-    const eseMinimumMet=state.type==="LOT"
-      ?Number(currentMarks().eseTheory)>=45&&Number(currentMarks().eseLab)>=45
-      :Number(currentMarks().eseTheory)>=45;
+    const eseMinimumMet=state.type==="ZCP"||(
+      state.type==="LOT"
+        ?Number(currentMarks().eseTheory)>=45&&Number(currentMarks().eseLab)>=45
+        :Number(currentMarks().eseTheory)>=45
+    );
     const grade=eseMinimumMet?gradeFor(result.total):"U",total=numberFormat(result.total);
-    const internal=numberFormat(result.internal),external=numberFormat(result.external);
+    const internal=numberFormat(state.type==="ZCP"?result.assessment:result.internal);
+    const external=numberFormat(state.type==="ZCP"?result.total:result.external);
     const caption=!eseMinimumMet?"ESE minimum not met":grade==="U"?"Below the passing mark":"Your calculated grade";
     let message=!eseMinimumMet
       ?state.type==="LOT"
         ?"End-semester theory and lab marks must each be at least 45 / 100; a lower mark results in U."
         :"End-semester theory marks below 45 / 100 result in U."
       :grade==="U"?"A total below 50 receives a U grade.":`A final total of ${total} earns grade ${grade}.`;
+    if(state.type==="ZCP")message=`CAT 1 + CAT 2 + quizzes = ${numberFormat(result.assessment)} / 200; divided by 2, this gives ${total} / 100 and grade ${grade}.`;
     if(state.type==="LOT") {
       message=`${message} Theory internal ${numberFormat(result.theoryInternal)} + laboratory internal ${numberFormat(result.labInternal)} + end-semester theory ${numberFormat(result.endTheory)} + lab ${numberFormat(result.endLab)}.`;
       $("#result-message").classList.add("result-detail");
@@ -237,6 +258,10 @@
   }
   function internalMarks() {
     const marks=currentMarks(),value=key=>Number(marks[key]||0);
+    if(state.type==="ZCP") {
+      const keys=COMPONENTS.ZCP;
+      return {total:keys.reduce((sum,key)=>sum+value(key),0)/2,earned:keys.some(key=>marks[key]!==undefined&&marks[key]!==""),max:100};
+    }
     if(state.type==="LOT") {
       const theory=(value("cat1")+value("cat2")+value("quizzes"))/200*25;
       const lab=(value("labInternal")+value("modelLab"))/100*25;
@@ -251,7 +276,7 @@
     const targetContainer=$("#target-result");
     if(!targetContainer)return;
     const targetGrade=$("#target-grade").value,threshold=TARGETS[targetGrade],internal=internalMarks();
-    const label=state.type==="LOT"?"LOT internal marks":"TO internal marks";
+    const label=state.type==="LOT"?"LOT internal marks":state.type==="ZCP"?"Zero credit paper marks":"TO internal marks";
     if(state.invalid.size) {
       targetContainer.innerHTML='<div class="target-empty"><strong>Correct the highlighted mark first</strong><span>Target estimates update once all assessment marks are in range.</span></div>';
       return;
@@ -264,17 +289,23 @@
       targetContainer.innerHTML=`<div class="target-empty"><strong>Enter your ${esc(label.toLowerCase())}</strong><span>Switch to the calculator and enter at least one internal assessment mark. End-semester marks are not used in this estimate.</span></div>`;
       return;
     }
-    const needed=threshold-internal.total,share=state.type==="TO"?needed/.6:needed/.5;
-    const maximum=state.type==="TO"?100:100;
+    const needed=threshold-internal.total;
+    const share=state.type==="ZCP"?threshold*2:state.type==="TO"?needed/.6:needed/.5;
+    const maximum=state.type==="ZCP"?200:100;
     const attainable=needed<=0||share<=maximum;
     const score=needed<=0?0:ceilToHundredth(share);
     let requirement;
-    if(!attainable)requirement=state.type==="TO"?"The target needs more than 100 / 100 in ESE Theory.":"The target needs more than 100 / 100 in both end-semester exams, even with equal scores.";
-    else if(needed<=0)requirement=`Your internal marks already meet the ${targetGrade} threshold of ${threshold}. Any ESE marks will add to your final total.`;
+    if(!attainable)requirement=state.type==="ZCP"?"The target needs more than 200 combined marks across CAT 1, CAT 2, and quizzes.":state.type==="TO"?"The target needs more than 100 / 100 in ESE Theory.":"The target needs more than 100 / 100 in both end-semester exams, even with equal scores.";
+    else if(needed<=0)requirement=state.type==="ZCP"
+      ?`Your converted marks already meet the ${targetGrade} threshold of ${threshold}.`
+      :`Your internal marks already meet the ${targetGrade} threshold of ${threshold}. Any ESE marks will add to your final total.`;
+    else if(state.type==="ZCP")requirement=`CAT 1 + CAT 2 + quizzes must total at least ${numberFormat(score)} / 200 to reach ${threshold} / 100.`;
     else if(state.type==="TO")requirement=`Aim for at least ${numberFormat(score)} / 100 in End Semester Theory.`;
     else requirement=`Aim for at least ${numberFormat(score)} / 100 in ESE Theory and ${numberFormat(score)} / 100 in ESE Lab (equal-score estimate).`;
     const totalClass=attainable?"target-attainable":"target-impossible";
-    targetContainer.innerHTML=`<div class="target-metrics"><div><span>${esc(label)}</span><strong>${numberFormat(internal.total)} <small>/ ${internal.max}</small></strong></div><div><span>Target total</span><strong>${threshold.toFixed(2)} <small>/ 100 · ${esc(targetGrade)}</small></strong></div></div><div class="target-answer ${totalClass}"><span class="answer-icon">${attainable?"↗":"!"}</span><div><strong>${attainable?"Your ESE target":"Target not reachable"}</strong><p>${esc(requirement)}</p></div></div><div class="target-progress"><span>Internal contribution</span><div><i style="width:${Math.min(100,internal.total/internal.max*100)}%"></i></div><strong>${Math.round(internal.total/internal.max*100)}%</strong></div>`;
+    const targetTitle=state.type==="ZCP"?"Required combined marks": "Your ESE target";
+    const currentLabel=state.type==="ZCP"?"Converted marks":"Internal contribution";
+    targetContainer.innerHTML=`<div class="target-metrics"><div><span>${esc(label)}</span><strong>${numberFormat(internal.total)} <small>/ ${internal.max}</small></strong></div><div><span>Target total</span><strong>${threshold.toFixed(2)} <small>/ 100 · ${esc(targetGrade)}</small></strong></div></div><div class="target-answer ${totalClass}"><span class="answer-icon">${attainable?"↗":"!"}</span><div><strong>${attainable?targetTitle:"Target not reachable"}</strong><p>${esc(requirement)}</p></div></div><div class="target-progress"><span>${currentLabel}</span><div><i style="width:${Math.min(100,internal.total/internal.max*100)}%"></i></div><strong>${Math.round(internal.total/internal.max*100)}%</strong></div>`;
   }
   function gpaSubjectOptions(course,index) {
     const semesterOrder=["I","II","III","IV","V","VI","VII","VIII"];
@@ -383,7 +414,7 @@
     if(tab==="gpa")updateGpaResults();
   }
   function clearCalculator() {
-    state.marks={TO:{},LOT:{}};state.absent={TO:false,LOT:false};state.invalid.clear();
+    state.marks={TO:{},LOT:{},ZCP:{}};state.absent={TO:false,LOT:false,ZCP:false};state.invalid.clear();
     $("#student-name").value="";$("#subject-name").value="";
     $("#subject-picker").value="";$("#subject-name").hidden=true;$("#absent").checked=false;
     renderFields();renderResult();
@@ -463,8 +494,11 @@
     if($("#grade-value").textContent==="—"){button.textContent="Enter marks first";setTimeout(()=>{button.textContent="Copy result";},1700);return;}
     const breakdown=state.type==="TO"
       ?`Internal: ${$("#internal-value").textContent}/40\nEnd semester: ${$("#external-value").textContent}/60`
-      :`${$("#result-message").textContent}\nInternal: ${$("#internal-value").textContent}/50\nEnd semester: ${$("#external-value").textContent}/50`;
-    const summary=`${$("#result-context").textContent}\n${state.type==="TO"?"Theory Only":"Lab Oriented Theory"}\n${breakdown}\nFinal total: ${$("#total-value").textContent}/100\nGrade: ${$("#grade-value").textContent}`;
+      :state.type==="LOT"
+        ?`${$("#result-message").textContent}\nInternal: ${$("#internal-value").textContent}/50\nEnd semester: ${$("#external-value").textContent}/50`
+        :`CAT 1 + CAT 2 + quizzes: ${$("#internal-value").textContent}/200\nConverted marks: ${$("#external-value").textContent}/100`;
+    const typeLabel=state.type==="TO"?"Theory Only":state.type==="LOT"?"Lab Oriented Theory":"Zero Credit Paper";
+    const summary=`${$("#result-context").textContent}\n${typeLabel}\n${breakdown}\nFinal total: ${$("#total-value").textContent}/100\nGrade: ${$("#grade-value").textContent}`;
     try {
       if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(summary);
       else {
