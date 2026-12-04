@@ -36,6 +36,7 @@
       <select id="subject-type" aria-label="Subject type">
         <option value="TO">Theory Only (TO)</option>
         <option value="LOT">Lab Oriented Theory (LOT)</option>
+        <option value="ZCP">Zero Credit Paper (ZCP)</option>
       </select>
       <label class="semester-filter" for="semester-filter">SEMESTER
         <select id="semester-filter" aria-label="Filter subjects by semester">
@@ -93,8 +94,8 @@
           <div class="total-display"><strong id="total-value">—</strong><span>/ 100</span></div>
           <div class="total-track"><span id="total-bar"></span></div>
           <div class="result-breakdown">
-            <div class="breakdown-row"><span><i class="breakdown-dot dot-internal"></i>Internal marks</span><strong id="internal-value">—</strong></div>
-            <div class="breakdown-row"><span><i class="breakdown-dot dot-external"></i>End-semester marks</span><strong id="external-value">—</strong></div>
+            <div class="breakdown-row"><span><i class="breakdown-dot dot-internal"></i><span id="internal-label">Internal marks</span></span><strong id="internal-value">—</strong></div>
+            <div class="breakdown-row"><span><i class="breakdown-dot dot-external"></i><span id="external-label">End-semester marks</span></span><strong id="external-value">—</strong></div>
           </div>
           <p id="result-message" class="result-message">Add your assessment marks to see your result.</p>
           <div class="result-actions no-print">
@@ -122,7 +123,7 @@
     </section>
 
     <section id="target-panel" class="tool-panel" hidden>
-      <div class="feature-heading"><span class="feature-icon feature-blue" aria-hidden="true">◎</span><div><span class="section-kicker">PLAN AHEAD</span><h2>Target grade planner</h2><p>See the end-semester marks needed for your target grade, based on the internal marks you enter in the calculator.</p></div></div>
+      <div class="feature-heading"><span class="feature-icon feature-blue" aria-hidden="true">◎</span><div><span class="section-kicker">PLAN AHEAD</span><h2>Target grade planner</h2><p>See the marks needed for your target grade, based on the assessment marks you enter in the calculator.</p></div></div>
       <div class="target-card">
         <div class="target-controls">
           <label class="target-select-label" for="target-grade">I’m aiming for</label>
@@ -132,10 +133,10 @@
           </select>
         </div>
         <div id="target-result" class="target-result" aria-live="polite"></div>
-        <p class="target-footnote">Estimates assume your entered internal marks are accurate. LOT shows the required mark if your two end-semester scores are equal; a different theory/lab split may also reach the target.</p>
+        <p class="target-footnote">Estimates assume your entered assessment marks are accurate. LOT shows the required mark if your two end-semester scores are equal; a different theory/lab split may also reach the target.</p>
         <button type="button" class="button button-quiet target-link" data-tab="calculator">← Enter or update assessment marks</button>
       </div>
-      <section class="card info-card"><strong>How this estimate works</strong><p>The planner uses your internal marks and exact grade thresholds. For LOT, it assumes equal ESE theory and lab marks when it calculates the target score for each exam. The result is a planning estimate, not an official grade.</p></section>
+      <section class="card info-card"><strong>How this estimate works</strong><p>The planner uses your current assessment marks and exact grade thresholds. For LOT, it assumes equal ESE theory and lab marks when it calculates the target score for each exam. For a zero credit paper, it shows the combined CAT and quiz marks needed out of 200. The result is a planning estimate, not an official grade.</p></section>
     </section>
 
     <section id="gpa-panel" class="tool-panel" hidden>
