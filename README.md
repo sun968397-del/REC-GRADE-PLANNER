@@ -5,7 +5,8 @@ A private, single-page grade calculator, target-grade planner, and GPA/CGPA calc
 ## How to use
 
 1. Optionally select a subject from the R2023 AI&DS list or enter a custom subject name.
-2. Select the course's LTPC profile. The curriculum list does not include L/T/P values, so it does not select a profile automatically. Choose one of the listed combinations or select **Custom LTPC and component weights**.
+2. Select a subject type: **Theory**, **Lab Oriented Theory (LOT)**, **Lab only**, or **Zero Credit Paper**. LTPC is shown only for LOT subjects.
+3. Selecting a curriculum subject automatically fills its subject type and, for LOT subjects, its L/T/P/C profile.
 3. For a custom profile, enter whole-number L, T, P, and C values. Edit the percentage weight for each active assessment component; weights must total 100%. Defaults follow the current rules: C=0 uses CAT 1 37.5%, CAT 2 37.5%, quiz 25%; C=1 uses CAT 37.5%, quiz 12.5%, Lab ESE 50%; C≥2 uses CATs 18.75% each, quiz 12.5%, and a theory/lab ESE split totaling 50%.
 4. Enter assessment marks, using decimals if needed. The final mark and grade update immediately. Marks, names, and course entries are not saved or transmitted.
 5. Choose **I was absent** for a zero total and grade U. Use **Clear** to remove entries or **Try a sample** to see a worked example.
@@ -17,7 +18,7 @@ The GPA dropdown includes the 51 curriculum entries shown for Semesters I–VIII
 
 ## LTPC calculation rules
 
-The provided course profiles all have 50% internal assessment and 50% end-semester assessment. CAT and quiz marks are normalized to their own maximums before weighting.
+The curriculum now separates theory subjects from lab-oriented theory subjects. Theory subjects use 40% internal assessment and 60% external assessment. Lab-oriented theory subjects use 50% internal assessment and 50% external assessment, with internal marks split between theory CAT/quiz work and lab internal/model work.
 
 **One-credit courses**
 
@@ -32,7 +33,7 @@ The provided course profiles all have 50% internal assessment and 50% end-semest
 
 | L | T | P | C | ESE theory | ESE lab |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 0 | 6 | 5 | 0% | 50% |
+| 1 | 0 | 6 | 4 | 0% | 50% |
 | 1 | 0 | 4 | 3 | 0% | 50% |
 | 1 | 0 | 2 | 2 | 0% | 50% |
 | 2 | 0 | 2 | 3 | 25% | 25% |
