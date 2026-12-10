@@ -31,11 +31,18 @@
     <section class="subject-bar" aria-label="Subject and calculation">
       <div class="subject-details">
         <span class="subject-icon" aria-hidden="true">▤</span>
-        <label class="subject-label" for="subject-type">LTPC PROFILE</label>
+        <label class="subject-label" for="subject-type">SUBJECT TYPE</label>
       </div>
-      <select id="subject-type" aria-label="LTPC profile">
-        <option value="">Choose an LTPC profile</option>
-        <option value="1-0-6-5">L1 · T0 · P6 · C5</option>
+      <select id="subject-type" aria-label="Subject type">
+        <option value="">Choose a subject type</option>
+        <option value="theory">Theory</option>
+        <option value="lot">Lab Oriented Theory (LOT)</option>
+        <option value="lab">Lab only</option>
+        <option value="ZCP">Zero Credit Paper (ZCP)</option>
+      </select>
+      <select id="ltpc-profile" aria-label="LOT LTPC profile" hidden>
+        <option value="">Choose LOT LTPC</option>
+        <option value="1-0-6-5">L1 · T0 · P6 · C4</option>
         <option value="1-0-4-3">L1 · T0 · P4 · C3</option>
         <option value="1-0-2-2">L1 · T0 · P2 · C2</option>
         <option value="2-0-2-3">L2 · T0 · P2 · C3</option>
@@ -43,7 +50,6 @@
         <option value="3-0-2-4">L3 · T0 · P2 · C4</option>
         <option value="3-0-4-5">L3 · T0 · P4 · C5</option>
         <option value="custom">Custom LTPC and component weights</option>
-        <option value="ZCP">Zero Credit Paper (ZCP)</option>
       </select>
       <label class="semester-filter" for="semester-filter">SEMESTER
         <select id="semester-filter" aria-label="Filter subjects by semester">
@@ -57,11 +63,11 @@
         <label>T<input type="number" min="0" step="1" data-ltpc="T" aria-label="Tutorial hours"></label>
         <label>P<input type="number" min="0" step="1" data-ltpc="P" aria-label="Practical hours"></label>
         <label>C<input type="number" min="0" step="1" data-ltpc="C" aria-label="Course credits"></label>
-        <span class="custom-weight-label">Set each active component weight; all weights must total 100%.</span>
+        <span class="custom-weight-label">Component weightage · active weights must total 100%.</span>
         <div id="custom-weight-fields" class="custom-weight-fields" aria-label="Custom assessment component weights"></div>
         <span id="custom-weight-total" class="custom-weight-total" aria-live="polite"></span>
       </div>
-      <p id="type-description" class="subject-description">Choose an LTPC profile. The curriculum subject list does not contain LTPC values, so select its profile separately.</p>
+      <p id="type-description" class="subject-description">Choose a subject to fill its LTPC automatically. Theory subjects use 40% internal / 60% external; lab-oriented theory subjects use the lab/theory weight split.</p>
     </section>
 
     <nav class="tool-tabs" aria-label="Student tools">
@@ -152,7 +158,7 @@
         <p class="target-footnote">Estimates assume your entered internal marks are accurate and ESE scores are equal when both theory and lab apply.</p>
         <button type="button" class="button button-quiet target-link" data-tab="calculator">← Enter or update assessment marks</button>
       </div>
-      <section class="card info-card"><strong>How this estimate works</strong><p>The planner uses the selected LTPC profile, internal assessment marks, and exact grade thresholds. When theory and lab exams both apply, it assumes equal ESE marks; a different theory/lab split may also reach the target. The result is a planning estimate, not an official grade.</p></section>
+      <section class="card info-card"><strong>How this estimate works</strong><p>The planner uses the selected subject type and assessment marks to estimate the required external score. LOT subjects also use their LTPC profile. When theory and lab exams both apply, it assumes equal ESE marks; a different theory/lab split may also reach the target.</p></section>
     </section>
 
     <section id="gpa-panel" class="tool-panel" hidden>
