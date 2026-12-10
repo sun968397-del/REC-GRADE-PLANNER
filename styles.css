@@ -26,7 +26,8 @@ button{cursor:pointer}
 .custom-profile-fields .custom-weight-label{align-self:center;color:#7a879b;font-size:8px;font-weight:600}
 .custom-weight-fields{grid-column:1/-1;display:flex;align-items:end;flex-wrap:wrap;gap:8px;width:100%}
 .custom-weight-fields>label{display:grid;gap:4px;color:#7a879b;font-size:8px;font-weight:700}
-.custom-weight-fields>label input{width:76px}
+.custom-weight-fields>label input{width:76px;height:36px;border:1px solid #e0e5ef;border-radius:5px;padding:0 7px;color:#2e3b52;font-size:12px}
+.custom-weight-prompt{width:100%;margin:0;padding:9px 10px;border:1px dashed #d9c9ee;border-radius:6px;background:#faf7ff;color:#69527f;font-size:10px;line-height:1.5}
 .custom-weight-total{color:#7a879b;font-size:8px}
 .workspace{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(276px,.88fr);align-items:start;gap:16px}
 .calculator-card,.result-card,.scale-card{border:1px solid var(--line);border-radius:11px;background:#fff}
@@ -264,6 +265,15 @@ body{color:#261b3b;background:radial-gradient(ellipse at 9% 0%,#f0e9ff 0,transpa
 .page-footer{color:#8e829f}
 }
 @media screen and (max-width:560px){
+.custom-profile-fields{align-items:flex-start;gap:8px}
+.custom-profile-fields>label{font-size:10px}
+.custom-profile-fields>label input{height:42px;font-size:16px}
+.custom-profile-fields .custom-weight-label{width:100%;font-size:10px;line-height:1.45}
+.custom-weight-fields{gap:9px}
+.custom-weight-fields>label{flex:1 1 74px;min-width:74px;font-size:9px}
+.custom-weight-fields>label input{width:100%;height:44px;font-size:16px}
+.custom-weight-prompt{font-size:11px}
+.custom-weight-total{font-size:10px}
 .intro{padding:25px 0 17px}
 .intro h1{font-size:clamp(25px,7vw,32px);line-height:1.15}
 .intro>p{font-size:12px;line-height:1.6}
