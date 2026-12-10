@@ -1,53 +1,55 @@
 (() => {
   "use strict";
 
-  const MAX = {cat1:75,cat2:75,quizzes:50,labInternal:75,modelLab:25,eseTheory:100,eseLab:100};
-  const COMPONENTS = {
-    TO:["cat1","cat2","quizzes","eseTheory"],
-    LOT:["cat1","cat2","quizzes","labInternal","modelLab","eseTheory","eseLab"],
-    ZCP:["cat1","cat2","quizzes"]
+  const MAX = {cat1:75,cat2:75,quizzes:50,eseTheory:100,eseLab:100};
+  const PROFILES = {
+    "1-0-6-5":{L:1,T:0,P:6,C:5,theoryWeight:0,labWeight:50},
+    "1-0-4-3":{L:1,T:0,P:4,C:3,theoryWeight:0,labWeight:50},
+    "1-0-2-2":{L:1,T:0,P:2,C:2,theoryWeight:0,labWeight:50},
+    "2-0-2-3":{L:2,T:0,P:2,C:3,theoryWeight:25,labWeight:25},
+    "2-0-4-4":{L:2,T:0,P:4,C:4,theoryWeight:15,labWeight:35},
+    "3-0-2-4":{L:3,T:0,P:2,C:4,theoryWeight:35,labWeight:15},
+    "3-0-4-5":{L:3,T:0,P:4,C:5,theoryWeight:35,labWeight:15}
   };
   const LABELS = {
-    cat1:["CAT 1","Theory assessment"],
-    cat2:["CAT 2","Theory assessment"],
-    quizzes:["Quizzes","Theory assessment"],
-    labInternal:["Lab Internal","Laboratory assessment"],
-    modelLab:["Model Lab","Laboratory assessment"],
+    cat1:["CAT 1","Internal assessment"],
+    cat2:["CAT 2","Internal assessment"],
+    quizzes:["Quiz","Internal assessment"],
     eseTheory:["End Semester Theory","End-semester examination"],
     eseLab:["End Semester Lab","End-semester examination"]
   };
   const SUBJECTS = [
-    {semester:"I",code:"HS23111",name:"Technical Communication I",credits:2,type:"TO"},
-    {semester:"I",code:"MA23116",name:"Mathematical Foundations for AI",credits:4,type:"TO"},
-    {semester:"I",code:"GE23117",name:"Heritage of Tamils",credits:1,type:"TO"},
-    {semester:"I",code:"PH23132",name:"Physics for Information Science",credits:4,type:"LOT"},
-    {semester:"I",code:"GE23131",name:"Programming using C",credits:4,type:"LOT"},
-    {semester:"I",code:"EE23133",name:"Basic Electrical and Electronics Engineering",credits:4,type:"LOT"},
-    {semester:"II",code:"MA23214",name:"Probability and Inferential Statistics",credits:4,type:"TO"},
-    {semester:"II",code:"GE23217",name:"Tamils and Technology",credits:1,type:"TO"},
-    {semester:"II",code:"GE23111",name:"Engineering Graphics",credits:4,type:"LOT"},
-    {semester:"II",code:"IT23231",name:"Digital Principles and Computer Architecture",credits:4,type:"LOT"},
-    {semester:"II",code:"CS23231",name:"Data Structures",credits:5,type:"LOT"},
-    {semester:"III",code:"MA23313",name:"Discrete Mathematics for AI",credits:4,type:"TO"},
-    {semester:"III",code:"AI23231",name:"Principles of Artificial Intelligence",credits:4,type:"LOT"},
-    {semester:"III",code:"CS23331",name:"Design and Analysis of Algorithms",credits:4,type:"LOT"},
-    {semester:"III",code:"CS23332",name:"Database Management Systems",credits:5,type:"LOT"},
-    {semester:"III",code:"CS23333",name:"Object Oriented Programming Using JAVA",credits:4,type:"LOT"},
-    {semester:"IV",code:"MA23434",name:"Optimization Techniques for AI",credits:4,type:"LOT"},
-    {semester:"IV",code:"AI23331",name:"Fundamentals of Machine Learning",credits:4,type:"LOT"},
-    {semester:"IV",code:"AI23431",name:"Web Technology and Mobile Application",credits:3,type:"LOT"},
-    {semester:"IV",code:"AD23431",name:"Statistical Analysis and Computing",credits:3,type:"LOT"},
-    {semester:"IV",code:"CS23431",name:"Operating Systems",credits:5,type:"LOT"},
-    {semester:"IV",code:"CS23432",name:"Software Construction",credits:4,type:"LOT"},
-    {semester:"V",code:"AD23531",name:"Big Data Architecture",credits:4,type:"LOT"},
-    {semester:"V",code:"AD23532",name:"Principles of Data Science",credits:4,type:"LOT"},
-    {semester:"V",code:"AI23531",name:"Deep Learning",credits:4,type:"LOT"},
-    {semester:"V",code:"CS23532",name:"Computer Networks",credits:5,type:"LOT"},
-    {semester:"VI",code:"AD23631",name:"Data Privacy and Security",credits:4,type:"LOT"},
-    {semester:"VI",code:"AD23632",name:"Framework for Data and Visual Analytics",credits:4,type:"LOT"},
-    {semester:"VI",code:"AD23633",name:"Generative AI",credits:3,type:"LOT"},
-    {semester:"VII",code:"AD23731",name:"Foundations of Agentic AI",credits:3,type:"LOT"},
-    {semester:"VII",code:"CS23633",name:"Cloud Computing",credits:3,type:"LOT"}
+    {semester:"I",code:"HS23111",name:"Technical Communication I",credits:2},
+    {semester:"I",code:"MA23116",name:"Mathematical Foundations for AI",credits:4},
+    {semester:"I",code:"GE23117",name:"Heritage of Tamils",credits:1},
+    {semester:"I",code:"PH23132",name:"Physics for Information Science",credits:4},
+    {semester:"I",code:"GE23131",name:"Programming using C",credits:4},
+    {semester:"I",code:"EE23133",name:"Basic Electrical and Electronics Engineering",credits:4},
+    {semester:"II",code:"MA23214",name:"Probability and Inferential Statistics",credits:4},
+    {semester:"II",code:"GE23217",name:"Tamils and Technology",credits:1},
+    {semester:"II",code:"GE23111",name:"Engineering Graphics",credits:4},
+    {semester:"II",code:"IT23231",name:"Digital Principles and Computer Architecture",credits:4},
+    {semester:"II",code:"CS23231",name:"Data Structures",credits:5},
+    {semester:"III",code:"MA23313",name:"Discrete Mathematics for AI",credits:4},
+    {semester:"III",code:"AI23231",name:"Principles of Artificial Intelligence",credits:4},
+    {semester:"III",code:"CS23331",name:"Design and Analysis of Algorithms",credits:4},
+    {semester:"III",code:"CS23332",name:"Database Management Systems",credits:5},
+    {semester:"III",code:"CS23333",name:"Object Oriented Programming Using JAVA",credits:4},
+    {semester:"IV",code:"MA23434",name:"Optimization Techniques for AI",credits:4},
+    {semester:"IV",code:"AI23331",name:"Fundamentals of Machine Learning",credits:4},
+    {semester:"IV",code:"AI23431",name:"Web Technology and Mobile Application",credits:3},
+    {semester:"IV",code:"AD23431",name:"Statistical Analysis and Computing",credits:3},
+    {semester:"IV",code:"CS23431",name:"Operating Systems",credits:5},
+    {semester:"IV",code:"CS23432",name:"Software Construction",credits:4},
+    {semester:"V",code:"AD23531",name:"Big Data Architecture",credits:4},
+    {semester:"V",code:"AD23532",name:"Principles of Data Science",credits:4},
+    {semester:"V",code:"AI23531",name:"Deep Learning",credits:4},
+    {semester:"V",code:"CS23532",name:"Computer Networks",credits:5},
+    {semester:"VI",code:"AD23631",name:"Data Privacy and Security",credits:4},
+    {semester:"VI",code:"AD23632",name:"Framework for Data and Visual Analytics",credits:4},
+    {semester:"VI",code:"AD23633",name:"Generative AI",credits:3},
+    {semester:"VII",code:"AD23731",name:"Foundations of Agentic AI",credits:3},
+    {semester:"VII",code:"CS23633",name:"Cloud Computing",credits:3}
   ];
   const GPA_SUBJECTS = [
     ...SUBJECTS.map(subject=>({...subject,id:subject.code})),
@@ -72,15 +74,10 @@
     {id:"pe-viii-vi",semester:"VIII",code:"",name:"Professional Elective VI",credits:3},
     {id:"AD23822",semester:"VIII",code:"AD23822",name:"Project Phase II",credits:4}
   ];
-  const samples = {
-    TO:{cat1:72,cat2:70,quizzes:46,eseTheory:94},
-    LOT:{cat1:72,cat2:68,quizzes:45,labInternal:68,modelLab:22,eseTheory:90,eseLab:93},
-    ZCP:{cat1:72,cat2:70,quizzes:46}
-  };
   const TARGETS = {"S":91,"A+":81,A:71,"B+":66,B:61,"C+":56,C:50};
   const GRADES = ["S","A+","A","B+","B","C+","C","U"];
   const REC_GRADE_POINTS = Object.freeze({S:"10","A+":"9",A:"8","B+":"7",B:"6.5","C+":"6",C:"5",U:"0"});
-  const state = {type:"TO",marks:{TO:{},LOT:{},ZCP:{}},absent:{TO:false,LOT:false,ZCP:false},invalid:new Set()};
+  const state = {profileId:"",marks:{},absent:false,invalid:new Set(),customWeightProfileKey:"",customWeights:{}};
   const gpa = {
     points:{...REC_GRADE_POINTS},
     scaleMax:"10",
@@ -91,8 +88,8 @@
   let activeTab="calculator";
   const numberFormat = value => Number(value).toFixed(2);
   const $ = selector => document.querySelector(selector);
-  const currentMarks = () => state.marks[state.type];
-  const isAbsent = () => state.absent[state.type];
+  const currentMarks = () => state.marks;
+  const isAbsent = () => state.absent;
   const esc = value => String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
   function gradeFor(total) {
@@ -105,40 +102,108 @@
     if(total>=50)return "C";
     return "U";
   }
-  function calculate(marks,type) {
+  function componentKeysForCredit(credits) {
+    if(credits===0)return ["cat1","cat2","quizzes"];
+    if(credits===1)return ["cat1","quizzes","eseLab"];
+    return ["cat1","cat2","quizzes","eseTheory","eseLab"];
+  }
+  function defaultCustomWeights(profile) {
+    if(profile.C===0)return {cat1:37.5,cat2:37.5,quizzes:25};
+    if(profile.C===1)return {cat1:37.5,quizzes:12.5,eseLab:50};
+    const preset=PROFILES[`${profile.L}-${profile.T}-${profile.P}-${profile.C}`];
+    return {cat1:18.75,cat2:18.75,quizzes:12.5,eseTheory:preset?.theoryWeight??25,eseLab:preset?.labWeight??25};
+  }
+  function customBaseProfile() {
+    const read=key=>document.querySelector(`[data-ltpc="${key}"]`).value;
+    if(["L","T","P","C"].some(key=>read(key)===""))return null;
+    const profile={L:Number(read("L")),T:Number(read("T")),P:Number(read("P")),C:Number(read("C"))};
+    if(Object.values(profile).some(value=>!Number.isFinite(value)||value<0)||![profile.L,profile.T,profile.P,profile.C].every(Number.isInteger))return null;
+    const key=`${profile.L}-${profile.T}-${profile.P}-${profile.C}`;
+    if(state.customWeightProfileKey!==key) {
+      state.customWeightProfileKey=key;
+      state.customWeights=defaultCustomWeights(profile);
+    }
+    return {...profile,custom:true,zeroCredit:profile.C===0,weights:{...state.customWeights}};
+  }
+  function componentWeights(profile) {
+    if(profile.custom)return profile.weights;
+    return {
+      cat1:profile.C===1?37.5:18.75,
+      cat2:profile.C===1?0:18.75,
+      quizzes:profile.C===1?12.5:12.5,
+      eseTheory:profile.theoryWeight,
+      eseLab:profile.labWeight
+    };
+  }
+  function internalComponentKeys(profile) {
+    return profile.C===1?["cat1","quizzes"]:["cat1","cat2","quizzes"];
+  }
+  function weightTotalText(weights,keys) {
+    const values=keys.map(key=>weights[key]);
+    if(values.some(value=>value===""||!Number.isFinite(Number(value))))return "Active weights: incomplete";
+    return `Active weights: ${numberFormat(values.reduce((sum,value)=>sum+Number(value),0))}% / 100%`;
+  }
+  function selectedProfile() {
+    if(state.profileId==="ZCP")return {L:0,T:0,P:0,C:0,theoryWeight:0,labWeight:0,zeroCredit:true};
+    if(state.profileId!=="custom")return PROFILES[state.profileId]||null;
+    const base=customBaseProfile();
+    if(!base)return null;
+    const keys=componentKeysForCredit(base.C),weights={};
+    for(const key of keys) {
+      const value=state.customWeights[key];
+      if(value===""||!Number.isFinite(Number(value))||Number(value)<0||Number(value)>100)return null;
+      weights[key]=Number(value);
+    }
+    if(Math.abs(Object.values(weights).reduce((sum,value)=>sum+value,0)-100)>1e-8)return null;
+    const theoryWeight=weights.eseTheory||0,labWeight=weights.eseLab||0;
+    const internalWeight=internalComponentKeys(base).reduce((sum,key)=>sum+(weights[key]||0),0);
+    const eseWeight=theoryWeight+labWeight;
+    return {...base,weights,theoryWeight,labWeight,internalWeight,eseWeight};
+  }
+  function profileLabel(profile=selectedProfile()) {
+    if(profile?.zeroCredit)return profile.custom?`L${profile.L} · T${profile.T} · P${profile.P} · C0 · Zero credit`:"Zero Credit Paper (ZCP)";
+    if(!profile)return "Custom LTPC profile";
+    return `L${profile.L} · T${profile.T} · P${profile.P} · C${profile.C}`;
+  }
+  function fieldKeys(profile=selectedProfile()) {
+    if(!profile)return [];
+    const keys=componentKeysForCredit(profile.C);
+    return keys.filter(key=>!key.startsWith("ese")||componentWeights(profile)[key]>0);
+  }
+  function calculate(marks,profile) {
     const value=key=>Number(marks[key]||0);
-    if(type==="ZCP") {
+    if(profile.zeroCredit&&!profile.custom) {
       const assessment=value("cat1")+value("cat2")+value("quizzes");
-      return {assessment,internal:assessment/2,external:0,total:assessment/2};
+      return {assessment,internal:assessment/2,external:0,endTheory:0,endLab:0,total:assessment/2};
     }
-    if(type==="LOT") {
-      const theoryInternal=(value("cat1")+value("cat2")+value("quizzes"))/200*25;
-      const labInternal=(value("labInternal")+value("modelLab"))/100*25;
-      const endTheory=value("eseTheory")/100*25;
-      const endLab=value("eseLab")/100*25;
-      return {theoryInternal,labInternal,internal:theoryInternal+labInternal,endTheory,endLab,external:endTheory+endLab,total:theoryInternal+labInternal+endTheory+endLab};
-    }
-    const internal=(value("cat1")+value("cat2")+value("quizzes"))/200*40;
-    const external=value("eseTheory")/100*60;
-    return {internal,external,total:internal+external};
+    const weights=componentWeights(profile);
+    const internal=internalComponentKeys(profile).reduce((sum,key)=>sum+value(key)/MAX[key]*weights[key],0);
+    const endTheory=value("eseTheory")/100*(weights.eseTheory||0);
+    const endLab=value("eseLab")/100*(weights.eseLab||0);
+    const external=endTheory+endLab;
+    const assessment=value("cat1")+value("cat2")+value("quizzes");
+    return {assessment,internal,external,endTheory,endLab,total:internal+external};
   }
   function renderFields() {
-    const isLab=state.type==="LOT";
-    const isZeroCredit=state.type==="ZCP";
+    const profile=selectedProfile();
+    const baseProfile=state.profileId==="custom"?customBaseProfile():profile;
+    const fieldProfile=profile||baseProfile;
     $("#absent").checked=isAbsent();
-    const groups=isLab?[
-      {title:"Theory assessment",hint:"Internal · 25 marks",fields:["cat1","cat2","quizzes"]},
-      {title:"Laboratory assessment",hint:"Internal · 25 marks",fields:["labInternal","modelLab"]},
-      {title:"End-semester examination",hint:"External · 50 marks",fields:["eseTheory","eseLab"]}
-    ]:isZeroCredit?[
-      {title:"Zero credit paper assessment",hint:"CAT 1 (75) + CAT 2 (75) + quizzes (50) · 200 marks",fields:["cat1","cat2","quizzes"]}
+    const weights=fieldProfile?componentWeights(fieldProfile):{};
+    const internalKeys=fieldProfile?internalComponentKeys(fieldProfile):[];
+    const eseKeys=fieldProfile?fieldKeys(fieldProfile).filter(key=>key.startsWith("ese")):[];
+    const displayedInternalWeight=internalKeys.reduce((sum,key)=>sum+(weights[key]||0),0);
+    const displayedEseWeight=(weights.eseTheory||0)+(weights.eseLab||0);
+    const weightHint=keys=>keys.map(key=>`${LABELS[key][0]} ${weights[key]}%`).join(" + ");
+    const groups=!fieldProfile?[]:fieldProfile.zeroCredit?[
+      {title:"Zero credit paper assessment",hint:fieldProfile.custom?weightHint(internalKeys):"CAT 1 (75) + CAT 2 (75) + quiz (50) · 200 marks",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""}
     ]:[
-      {title:"Theory assessment",hint:"Internal · 40 marks",fields:["cat1","cat2","quizzes"]},
-      {title:"End-semester examination",hint:"External · 60 marks",fields:["eseTheory"]}
-    ];
+      {title:"Internal assessment",hint:fieldProfile.custom?weightHint(internalKeys):fieldProfile.C===1?"1 CAT (75%) + 1 quiz (25%) · 50% of final mark":"2 CATs (75%) + 1 quiz (25%) · 50% of final mark",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""},
+      {title:"End-semester examination",hint:`Theory ${weights.eseTheory||0}% + Lab ${weights.eseLab||0}%`,fields:eseKeys,weightGroup:fieldProfile.custom?"ese":""}
+    ].filter(group=>group.fields.length);
     $("#assessment-fields").innerHTML=groups.map(group=>`
       <section class="assessment-group">
-        <div class="group-heading"><strong>${group.title}</strong><span>${group.hint}</span></div>
+        <div class="group-heading"><strong>${group.title}</strong><span ${group.weightGroup?`data-weight-group="${group.weightGroup}"`:""}>${group.hint}</span></div>
         <div class="mark-grid">${group.fields.map(key=>`
           <label class="mark-field" for="mark-${key}">
             <span class="mark-label">${LABELS[key][0]}<small>MAX ${MAX[key]}</small></span>
@@ -146,17 +211,26 @@
             <small class="field-error" id="error-${key}" aria-live="polite"></small>
           </label>`).join("")}</div>
       </section>`).join("");
-    $("#type-description").textContent=isLab
-      ?"Theory internal /25 + laboratory internal /25 + end-semester theory /25 + lab /25"
-      :isZeroCredit
-        ?"CAT 1 /75 + CAT 2 /75 + quizzes /50 = 200 marks, converted to /100 by dividing by 2"
-        :"Theory assessment · internal /40 + end-semester theory /60";
-    $("#internal-label").textContent=isZeroCredit?"CAT 1 + CAT 2 + quizzes / 200":"Internal marks";
-    $("#external-label").textContent=isZeroCredit?"Converted marks / 100":"End-semester marks";
-    $("#scale-description").textContent=isZeroCredit
-      ?"Your grade is based on the converted total; no ESE minimum applies."
-      :"Your grade is based on your final total and ESE minimum marks.";
-    $("#u-grade-note").textContent=isZeroCredit?"Below 50":"Below 50 or ESE below 45";
+    const custom=state.profileId==="custom";
+    $("#custom-profile-fields").hidden=!custom;
+    const weightFields=$("#custom-weight-fields");
+    const weightNames={cat1:"CAT 1",cat2:"CAT 2",quizzes:"Quiz",eseTheory:"Theory ESE",eseLab:"Lab ESE"};
+    weightFields.innerHTML=custom&&baseProfile
+      ?componentKeysForCredit(baseProfile.C).map(key=>`<label>${weightNames[key]} %<input type="number" min="0" max="100" step="0.01" value="${esc(state.customWeights[key]??"")}" data-custom-weight="${key}" aria-label="${weightNames[key]} weight percent"></label>`).join("")
+      :"";
+    $("#custom-weight-total").textContent=custom&&baseProfile?weightTotalText(state.customWeights,componentKeysForCredit(baseProfile.C)):"Enter whole-number L/T/P/C values to set component weights.";
+    const profileValid=Boolean(profile);
+    $("#type-description").textContent=profile?.zeroCredit
+      ?profile.custom?`${profileLabel(profile)} · component weights total 100%; no ESE applies.`:"Zero credit paper · CAT 1 + CAT 2 + quiz /200, converted to a final mark /100; no ESE applies."
+      :profileValid
+      ?profile.custom?`${profileLabel(profile)} · component weights total 100%.`:`${profileLabel(profile)} · Internal 50% + ESE ${profile.theoryWeight}% theory and ${profile.labWeight}% lab · Final mark /100`
+      :custom?baseProfile?"Set active component weights to total 100%.":"Enter whole-number L/T/P/C values to configure weights.":"Select an LTPC profile.";
+    $("#internal-label").textContent=fieldProfile?.zeroCredit&&!fieldProfile.custom?"Assessment marks /200":`Internal contribution /${profile?.internalWeight??(fieldProfile?displayedInternalWeight:50)}`;
+    $("#external-label").textContent=fieldProfile?.zeroCredit&&!fieldProfile.custom?"Converted marks /100":`End-semester contribution /${profile?.eseWeight??(fieldProfile?displayedEseWeight:50)}`;
+    $("#scale-description").textContent=fieldProfile&&(fieldProfile.zeroCredit||displayedEseWeight===0)
+      ?"Your grade is based on the final mark; no ESE minimum applies."
+      :"Your final mark is out of 100; ESE marks below 45 / 100 result in U.";
+    $("#u-grade-note").textContent=fieldProfile&&(fieldProfile.zeroCredit||displayedEseWeight===0)?"Below 50":"Below 50 or ESE below 45";
   }
   function renderSubjectOptions(semester="all",selected="") {
     const picker=$("#subject-picker");
@@ -165,7 +239,7 @@
     const groups=semesterOrder.map(term=>{
       const subjects=available.filter(subject=>subject.semester===term);
       if(!subjects.length)return "";
-      return `<optgroup label="Semester ${term}">${subjects.map(subject=>`<option value="${subject.code}" data-type="${subject.type}">${subject.code} · ${esc(subject.name)}</option>`).join("")}</optgroup>`;
+      return `<optgroup label="Semester ${term}">${subjects.map(subject=>`<option value="${subject.code}">${subject.code} · ${esc(subject.name)}</option>`).join("")}</optgroup>`;
     }).join("");
     picker.innerHTML=`<option value="">Choose a subject</option>${groups}<option value="__manual__">Other — enter a subject name</option>`;
     picker.value=Array.from(picker.options).some(option=>option.value===selected)?selected:"";
@@ -175,15 +249,13 @@
     manual.hidden=!isManual;
     if(isManual){manual.focus();renderResult();return;}
     manual.value="";
-    const subject=SUBJECTS.find(item=>item.code===picker.value);
-    if(subject){state.type=subject.type;$("#subject-type").value=subject.type;renderFields();}
     renderResult();
   }
   function subjectLabel() {
     const picker=$("#subject-picker");
     if(picker.value==="__manual__")return $("#subject-name").value.trim();
     const selected=picker.selectedOptions[0];
-    return selected?.dataset.type?selected.textContent:"";
+    return selected?.value?selected.textContent:"";
   }
   function showResult(grade,total,internal,external,caption,message,progress=true) {
     const gradeNode=$("#grade-value");
@@ -199,7 +271,13 @@
     $("#result-context").textContent=[student||"Your result",subject].filter(Boolean).join(" · ");
   }
   function renderResult() {
-    const visibleFields=COMPONENTS[state.type];
+    const profile=selectedProfile();
+    const visibleFields=fieldKeys(profile);
+    if(!profile) {
+      showResult("—","—","—","—","Configure LTPC profile","Enter valid L/T/P/C values and component weights that total 100%.",false);
+      renderTargetPlan();
+      return;
+    }
     if(state.invalid.size) {
       showResult("—","—","—","—","Fix invalid marks","One or more marks are outside the allowed range. Correct the highlighted field(s).",false);
       renderTargetPlan();
@@ -215,30 +293,21 @@
       renderTargetPlan();
       return;
     }
-    const result=calculate(currentMarks(),state.type);
-    const eseMinimumMet=state.type==="ZCP"||(
-      state.type==="LOT"
-        ?Number(currentMarks().eseTheory)>=45&&Number(currentMarks().eseLab)>=45
-        :Number(currentMarks().eseTheory)>=45
-    );
+    const result=calculate(currentMarks(),profile);
+    const eseFields=visibleFields.filter(key=>key.startsWith("ese"));
+    const eseMinimumMet=profile.zeroCredit||eseFields.every(key=>Number(currentMarks()[key]||0)>=45);
     const grade=eseMinimumMet?gradeFor(result.total):"U",total=numberFormat(result.total);
-    const internal=numberFormat(state.type==="ZCP"?result.assessment:result.internal);
-    const external=numberFormat(state.type==="ZCP"?result.total:result.external);
+    const legacyZeroCredit=profile.zeroCredit&&!profile.custom;
+    const internal=numberFormat(legacyZeroCredit?result.assessment:result.internal);
+    const external=numberFormat(legacyZeroCredit?result.total:result.external);
     const caption=!eseMinimumMet?"ESE minimum not met":grade==="U"?"Below the passing mark":"Your calculated grade";
-    let message=!eseMinimumMet
-      ?state.type==="LOT"
-        ?"End-semester theory and lab marks must each be at least 45 / 100; a lower mark results in U."
-        :"End-semester theory marks below 45 / 100 result in U."
-      :grade==="U"?"A total below 50 receives a U grade.":`A final total of ${total} earns grade ${grade}.`;
-    if(state.type==="ZCP")message=`CAT 1 + CAT 2 + quizzes = ${numberFormat(result.assessment)} / 200; divided by 2, this gives ${total} / 100 and grade ${grade}.`;
-    if(state.type==="LOT") {
-      message=`${message} Theory internal ${numberFormat(result.theoryInternal)} + laboratory internal ${numberFormat(result.labInternal)} + end-semester theory ${numberFormat(result.endTheory)} + lab ${numberFormat(result.endLab)}.`;
-      $("#result-message").classList.add("result-detail");
-    } else {
-      $("#result-message").classList.remove("result-detail");
-    }
+    const message=legacyZeroCredit
+      ?`CAT 1 + CAT 2 + quiz = ${numberFormat(result.assessment)} / 200; divided by 2, this gives ${total} / 100 and grade ${grade}.`
+      :!eseMinimumMet
+      ?"Each applicable end-semester exam mark must be at least 45 / 100; a lower or missing mark results in U."
+      :grade==="U"?"A total below 50 receives a U grade.":`A final mark of ${total} earns grade ${grade}.`;
     showResult(grade,total,internal,external,caption,message);
-    $("#result-message").classList.toggle("result-detail",state.type==="LOT");
+    $("#result-message").classList.remove("result-detail");
     renderTargetPlan();
   }
   function updateMark(input) {
@@ -257,17 +326,18 @@
     renderResult();
   }
   function internalMarks() {
-    const marks=currentMarks(),value=key=>Number(marks[key]||0);
-    if(state.type==="ZCP") {
-      const keys=COMPONENTS.ZCP;
-      return {total:keys.reduce((sum,key)=>sum+value(key),0)/2,earned:keys.some(key=>marks[key]!==undefined&&marks[key]!==""),max:100};
+    const profile=selectedProfile();
+    if(!profile)return {total:0,earned:false,max:50};
+    if(profile.zeroCredit&&!profile.custom) {
+      const keys=fieldKeys(profile);
+      return {total:calculate(currentMarks(),profile).total,earned:keys.some(key=>currentMarks()[key]!==undefined&&currentMarks()[key]!==""),max:100};
     }
-    if(state.type==="LOT") {
-      const theory=(value("cat1")+value("cat2")+value("quizzes"))/200*25;
-      const lab=(value("labInternal")+value("modelLab"))/100*25;
-      return {total:theory+lab,earned:COMPONENTS.LOT.slice(0,5).some(key=>marks[key]!==undefined&&marks[key]!==""),max:50};
-    }
-    return {total:(value("cat1")+value("cat2")+value("quizzes"))/200*40,earned:COMPONENTS.TO.slice(0,3).some(key=>marks[key]!==undefined&&marks[key]!==""),max:40};
+    const weights=componentWeights(profile),keys=internalComponentKeys(profile),internalWeight=keys.reduce((sum,key)=>sum+(weights[key]||0),0),weightedKeys=keys.filter(key=>weights[key]>0);
+    return {
+      total:calculate(currentMarks(),profile).internal,
+      earned:internalWeight===0||weightedKeys.some(key=>currentMarks()[key]!==undefined&&currentMarks()[key]!==""),
+      max:internalWeight
+    };
   }
   function ceilToHundredth(value) {
     return Math.ceil(value*100-1e-8)/100;
@@ -275,10 +345,14 @@
   function renderTargetPlan() {
     const targetContainer=$("#target-result");
     if(!targetContainer)return;
-    const targetGrade=$("#target-grade").value,threshold=TARGETS[targetGrade],internal=internalMarks();
-    const label=state.type==="LOT"?"LOT internal marks":state.type==="ZCP"?"Zero credit paper marks":"TO internal marks";
+    const targetGrade=$("#target-grade").value,threshold=TARGETS[targetGrade],internal=internalMarks(),profile=selectedProfile();
+    const label=profile?.zeroCredit?"Zero credit paper marks":"Internal assessment marks";
     if(state.invalid.size) {
       targetContainer.innerHTML='<div class="target-empty"><strong>Correct the highlighted mark first</strong><span>Target estimates update once all assessment marks are in range.</span></div>';
+      return;
+    }
+    if(!profile) {
+      targetContainer.innerHTML='<div class="target-empty"><strong>Configure your LTPC profile</strong><span>Set valid L/T/P/C values and component weights that total 100% before estimating a target.</span></div>';
       return;
     }
     if(isAbsent()) {
@@ -289,23 +363,46 @@
       targetContainer.innerHTML=`<div class="target-empty"><strong>Enter your ${esc(label.toLowerCase())}</strong><span>Switch to the calculator and enter at least one internal assessment mark. End-semester marks are not used in this estimate.</span></div>`;
       return;
     }
+    if(profile.zeroCredit&&!profile.custom) {
+      const required=threshold*2,attainable=required<=200;
+      const requirement=attainable
+        ?`CAT 1 + CAT 2 + quiz must total at least ${numberFormat(required)} / 200 to reach ${threshold} / 100.`
+        :`The target requires more than 200 combined marks across CAT 1, CAT 2, and the quiz.`;
+      targetContainer.innerHTML=`<div class="target-metrics"><div><span>${esc(label)}</span><strong>${numberFormat(internal.total)} <small>/ ${internal.max}</small></strong></div><div><span>Target total</span><strong>${threshold.toFixed(2)} <small>/ 100 · ${esc(targetGrade)}</small></strong></div></div><div class="target-answer ${attainable?"target-attainable":"target-impossible"}"><span class="answer-icon">${attainable?"↗":"!"}</span><div><strong>${attainable?"Required combined marks":"Target not reachable"}</strong><p>${esc(requirement)}</p></div></div><div class="target-progress"><span>Converted marks</span><div><i style="width:${Math.min(100,internal.total/internal.max*100)}%"></i></div><strong>${Math.round(internal.total/internal.max*100)}%</strong></div>`;
+      return;
+    }
+    if(profile.zeroCredit&&profile.custom) {
+      const keys=componentKeysForCredit(0),weights=componentWeights(profile);
+      const entered=keys.filter(key=>currentMarks()[key]!==undefined&&currentMarks()[key]!=="");
+      const remaining=keys.filter(key=>!entered.includes(key));
+      const earned=entered.reduce((sum,key)=>sum+Number(currentMarks()[key])/MAX[key]*weights[key],0);
+      const remainingWeight=remaining.reduce((sum,key)=>sum+weights[key],0);
+      const needed=threshold-earned;
+      const attainable=needed<=0||remainingWeight>0&&needed<=remainingWeight;
+      const requiredPercent=needed<=0?0:attainable?ceilToHundredth(needed/remainingWeight*100):0;
+      const requirement=needed<=0
+        ?`Your entered component marks already reach the ${targetGrade} threshold of ${threshold}.`
+        :attainable
+          ?`Aim for at least ${numberFormat(requiredPercent)}% of maximum on each unentered assessment component (equal-percentage estimate).`
+          :"The target cannot be reached with the remaining component weights.";
+      targetContainer.innerHTML=`<div class="target-metrics"><div><span>Weighted assessment marks</span><strong>${numberFormat(internal.total)} <small>/ 100</small></strong></div><div><span>Target total</span><strong>${threshold.toFixed(2)} <small>/ 100 · ${esc(targetGrade)}</small></strong></div></div><div class="target-answer ${attainable?"target-attainable":"target-impossible"}"><span class="answer-icon">${attainable?"↗":"!"}</span><div><strong>${attainable?"Required assessment marks":"Target not reachable"}</strong><p>${esc(requirement)}</p></div></div><div class="target-progress"><span>Weighted assessment</span><div><i style="width:${Math.min(100,internal.total)}%"></i></div><strong>${Math.round(internal.total)}%</strong></div>`;
+      return;
+    }
     const needed=threshold-internal.total;
-    const share=state.type==="ZCP"?threshold*2:state.type==="TO"?needed/.6:needed/.5;
-    const maximum=state.type==="ZCP"?200:100;
-    const attainable=needed<=0||share<=maximum;
-    const score=needed<=0?0:ceilToHundredth(share);
+    const eseWeight=profile.eseWeight??50;
+    const share=eseWeight?needed/(eseWeight/100):Infinity;
+    const maximum=100;
+    const attainable=needed<=0||eseWeight>0&&share<=maximum;
+    const score=needed<=0?45:Math.max(45,ceilToHundredth(share));
     let requirement;
-    if(!attainable)requirement=state.type==="ZCP"?"The target needs more than 200 combined marks across CAT 1, CAT 2, and quizzes.":state.type==="TO"?"The target needs more than 100 / 100 in ESE Theory.":"The target needs more than 100 / 100 in both end-semester exams, even with equal scores.";
-    else if(needed<=0)requirement=state.type==="ZCP"
-      ?`Your converted marks already meet the ${targetGrade} threshold of ${threshold}.`
-      :`Your internal marks already meet the ${targetGrade} threshold of ${threshold}. Any ESE marks will add to your final total.`;
-    else if(state.type==="ZCP")requirement=`CAT 1 + CAT 2 + quizzes must total at least ${numberFormat(score)} / 200 to reach ${threshold} / 100.`;
-    else if(state.type==="TO")requirement=`Aim for at least ${numberFormat(score)} / 100 in End Semester Theory.`;
-    else requirement=`Aim for at least ${numberFormat(score)} / 100 in ESE Theory and ${numberFormat(score)} / 100 in ESE Lab (equal-score estimate).`;
+    if(!attainable)requirement=eseWeight?`The target needs more than 100 / 100 in each applicable end-semester exam, even with equal scores.`:`No weight is assigned to ESE, so the target cannot be reached from the current internal contribution.`;
+    else if(needed<=0)requirement=`Your internal marks already meet the ${targetGrade} threshold of ${threshold}.${eseWeight? " Applicable ESE marks must still be at least 45 / 100.":""}`;
+    else if(profile.theoryWeight&&profile.labWeight)requirement=`Aim for at least ${numberFormat(score)} / 100 in ESE Theory and ESE Lab (equal-score estimate).`;
+    else if(profile.theoryWeight)requirement=`Aim for at least ${numberFormat(score)} / 100 in End Semester Theory.`;
+    else requirement=`Aim for at least ${numberFormat(score)} / 100 in End Semester Lab.`;
     const totalClass=attainable?"target-attainable":"target-impossible";
-    const targetTitle=state.type==="ZCP"?"Required combined marks": "Your ESE target";
-    const currentLabel=state.type==="ZCP"?"Converted marks":"Internal contribution";
-    targetContainer.innerHTML=`<div class="target-metrics"><div><span>${esc(label)}</span><strong>${numberFormat(internal.total)} <small>/ ${internal.max}</small></strong></div><div><span>Target total</span><strong>${threshold.toFixed(2)} <small>/ 100 · ${esc(targetGrade)}</small></strong></div></div><div class="target-answer ${totalClass}"><span class="answer-icon">${attainable?"↗":"!"}</span><div><strong>${attainable?targetTitle:"Target not reachable"}</strong><p>${esc(requirement)}</p></div></div><div class="target-progress"><span>${currentLabel}</span><div><i style="width:${Math.min(100,internal.total/internal.max*100)}%"></i></div><strong>${Math.round(internal.total/internal.max*100)}%</strong></div>`;
+    const internalProgress=internal.max?Math.min(100,internal.total/internal.max*100):0;
+    targetContainer.innerHTML=`<div class="target-metrics"><div><span>${esc(label)}</span><strong>${numberFormat(internal.total)} <small>/ ${numberFormat(internal.max)}</small></strong></div><div><span>Target total</span><strong>${threshold.toFixed(2)} <small>/ 100 · ${esc(targetGrade)}</small></strong></div></div><div class="target-answer ${totalClass}"><span class="answer-icon">${attainable?"↗":"!"}</span><div><strong>${attainable?"Your ESE target":"Target not reachable"}</strong><p>${esc(requirement)}</p></div></div><div class="target-progress"><span>Internal contribution</span><div><i style="width:${internalProgress}%"></i></div><strong>${Math.round(internalProgress)}%</strong></div>`;
   }
   function gpaSubjectOptions(course,index) {
     const semesterOrder=["I","II","III","IV","V","VI","VII","VIII"];
@@ -414,7 +511,7 @@
     if(tab==="gpa")updateGpaResults();
   }
   function clearCalculator() {
-    state.marks={TO:{},LOT:{},ZCP:{}};state.absent={TO:false,LOT:false,ZCP:false};state.invalid.clear();
+    state.marks={};state.absent=false;state.invalid.clear();
     $("#student-name").value="";$("#subject-name").value="";
     $("#subject-picker").value="";$("#subject-name").hidden=true;$("#absent").checked=false;
     renderFields();renderResult();
@@ -429,7 +526,37 @@
   });
   $("#subject-picker").addEventListener("change",updateSelectedSubject);
   $("#subject-type").addEventListener("change",event=>{
-    state.type=event.target.value;
+    state.profileId=event.target.value;
+    state.invalid.clear();
+    renderFields();renderResult();
+  });
+  $("#custom-profile-fields").addEventListener("input",event=>{
+    const weightInput=event.target.closest("[data-custom-weight]");
+    if(weightInput) {
+      state.customWeights[weightInput.dataset.customWeight]=weightInput.value===""?"":Number(weightInput.value);
+      const base=customBaseProfile();
+      if(base) {
+        const keys=componentKeysForCredit(base.C),internalKeys=internalComponentKeys(base);
+        const weightNames={cat1:"CAT 1",cat2:"CAT 2",quizzes:"Quiz",eseTheory:"Theory ESE",eseLab:"Lab ESE"};
+        const internalWeight=internalKeys.reduce((sum,key)=>sum+(Number(state.customWeights[key])||0),0);
+        const eseWeight=(Number(state.customWeights.eseTheory)||0)+(Number(state.customWeights.eseLab)||0);
+        $("#custom-weight-total").textContent=weightTotalText(state.customWeights,keys);
+        const hintFor=componentKeys=>componentKeys.map(key=>`${weightNames[key]} ${state.customWeights[key]}%`).join(" + ");
+        const internalHint=document.querySelector('[data-weight-group="internal"]');
+        const eseHint=document.querySelector('[data-weight-group="ese"]');
+        if(internalHint)internalHint.textContent=hintFor(internalKeys);
+        if(eseHint)eseHint.textContent=`Theory ${state.customWeights.eseTheory||0}% + Lab ${state.customWeights.eseLab||0}%`;
+        $("#internal-label").textContent=`Internal contribution /${internalWeight}`;
+        $("#external-label").textContent=`End-semester contribution /${eseWeight}`;
+        $("#type-description").textContent=`${profileLabel(base)} · active component weights must total 100%.`;
+        $("#scale-description").textContent=base.zeroCredit||eseWeight===0
+          ?"Your grade is based on the final mark; no ESE minimum applies."
+          :"Your final mark is out of 100; ESE marks below 45 / 100 result in U.";
+        $("#u-grade-note").textContent=base.zeroCredit||eseWeight===0?"Below 50":"Below 50 or ESE below 45";
+      }
+      renderResult();
+      return;
+    }
     state.invalid.clear();
     renderFields();renderResult();
   });
@@ -439,15 +566,20 @@
     if(input)updateMark(input);
   });
   $("#absent").addEventListener("change",event=>{
-    state.absent[state.type]=event.target.checked;
-    if(isAbsent()){state.marks[state.type]={};state.invalid.clear();}
+    state.absent=event.target.checked;
+    if(isAbsent()){state.marks={};state.invalid.clear();}
     renderFields();renderResult();
   });
   $("#student-name").addEventListener("input",renderResult);
   $("#subject-name").addEventListener("input",renderResult);
   $("#reset-button").addEventListener("click",clearCalculator);
   $("#sample-button").addEventListener("click",()=>{
-    state.marks[state.type]={...samples[state.type]};state.absent[state.type]=false;state.invalid.clear();
+    const profile=selectedProfile();
+    if(!profile)return;
+    state.marks=profile.C===1?{cat1:72,quizzes:45,eseLab:90}:{cat1:72,cat2:68,quizzes:45};
+    if(profile.theoryWeight)state.marks.eseTheory=90;
+    if(profile.labWeight)state.marks.eseLab=93;
+    state.absent=false;state.invalid.clear();
     $("#absent").checked=false;
     renderFields();renderResult();
   });
@@ -492,13 +624,13 @@
   $("#copy-result").addEventListener("click",async event=>{
     const button=event.currentTarget;
     if($("#grade-value").textContent==="—"){button.textContent="Enter marks first";setTimeout(()=>{button.textContent="Copy result";},1700);return;}
-    const breakdown=state.type==="TO"
-      ?`Internal: ${$("#internal-value").textContent}/40\nEnd semester: ${$("#external-value").textContent}/60`
-      :state.type==="LOT"
-        ?`${$("#result-message").textContent}\nInternal: ${$("#internal-value").textContent}/50\nEnd semester: ${$("#external-value").textContent}/50`
-        :`CAT 1 + CAT 2 + quizzes: ${$("#internal-value").textContent}/200\nConverted marks: ${$("#external-value").textContent}/100`;
-    const typeLabel=state.type==="TO"?"Theory Only":state.type==="LOT"?"Lab Oriented Theory":"Zero Credit Paper";
-    const summary=`${$("#result-context").textContent}\n${typeLabel}\n${breakdown}\nFinal total: ${$("#total-value").textContent}/100\nGrade: ${$("#grade-value").textContent}`;
+    const profile=selectedProfile();
+    const breakdown=profile.zeroCredit&&!profile.custom
+      ?`CAT 1 + CAT 2 + quiz: ${$("#internal-value").textContent}/200\nConverted marks: ${$("#external-value").textContent}/100`
+      :profile.zeroCredit
+        ?`Weighted assessment contribution: ${$("#internal-value").textContent}/${numberFormat(profile.internalWeight)}\nEnd-semester examination: not applicable`
+        :`Internal contribution: ${$("#internal-value").textContent}/${numberFormat(profile.internalWeight??50)}\nEnd-semester contribution: ${$("#external-value").textContent}/${numberFormat(profile.eseWeight??50)}`;
+    const summary=`${$("#result-context").textContent}\n${profileLabel(profile)}\n${breakdown}\nFinal mark: ${$("#total-value").textContent}/100\nGrade: ${$("#grade-value").textContent}`;
     try {
       if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(summary);
       else {
