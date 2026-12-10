@@ -20,6 +20,14 @@ button{cursor:pointer}
 .subject-bar select:focus,.text-field input:focus,.mark-entry input:focus{border-color:#84a0f4;box-shadow:0 0 0 3px #4168d919}
 .semester-filter{display:grid;gap:5px;color:#7a879b;font-size:8px;font-weight:700;letter-spacing:.6px}
 .subject-description{grid-column:1/-1;margin:0;color:#7e899d;font-size:9px;line-height:1.5}
+.custom-profile-fields{grid-column:1/-1;display:flex;align-items:end;flex-wrap:wrap;gap:8px;padding:3px 0}
+.custom-profile-fields>label{display:grid;gap:4px;color:#7a879b;font-size:8px;font-weight:700}
+.custom-profile-fields input{width:62px;height:30px;border:1px solid #e0e5ef;border-radius:5px;padding:0 7px;color:#2e3b52;font-size:10px}
+.custom-profile-fields .custom-weight-label{align-self:center;color:#7a879b;font-size:8px;font-weight:600}
+.custom-weight-fields{grid-column:1/-1;display:flex;align-items:end;flex-wrap:wrap;gap:8px;width:100%}
+.custom-weight-fields>label{display:grid;gap:4px;color:#7a879b;font-size:8px;font-weight:700}
+.custom-weight-fields>label input{width:76px}
+.custom-weight-total{color:#7a879b;font-size:8px}
 .workspace{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(276px,.88fr);align-items:start;gap:16px}
 .calculator-card,.result-card,.scale-card{border:1px solid var(--line);border-radius:11px;background:#fff}
 .calculator-card{padding:20px 21px 0}
