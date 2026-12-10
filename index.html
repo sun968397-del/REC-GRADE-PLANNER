@@ -31,11 +31,18 @@
     <section class="subject-bar" aria-label="Subject and calculation">
       <div class="subject-details">
         <span class="subject-icon" aria-hidden="true">▤</span>
-        <label class="subject-label" for="subject-type">SUBJECT TYPE</label>
+        <label class="subject-label" for="subject-type">LTPC PROFILE</label>
       </div>
-      <select id="subject-type" aria-label="Subject type">
-        <option value="TO">Theory Only (TO)</option>
-        <option value="LOT">Lab Oriented Theory (LOT)</option>
+      <select id="subject-type" aria-label="LTPC profile">
+        <option value="">Choose an LTPC profile</option>
+        <option value="1-0-6-5">L1 · T0 · P6 · C5</option>
+        <option value="1-0-4-3">L1 · T0 · P4 · C3</option>
+        <option value="1-0-2-2">L1 · T0 · P2 · C2</option>
+        <option value="2-0-2-3">L2 · T0 · P2 · C3</option>
+        <option value="2-0-4-4">L2 · T0 · P4 · C4</option>
+        <option value="3-0-2-4">L3 · T0 · P2 · C4</option>
+        <option value="3-0-4-5">L3 · T0 · P4 · C5</option>
+        <option value="custom">Custom LTPC and component weights</option>
         <option value="ZCP">Zero Credit Paper (ZCP)</option>
       </select>
       <label class="semester-filter" for="semester-filter">SEMESTER
@@ -45,7 +52,16 @@
           <option value="VI">Semester VI</option><option value="VII">Semester VII</option><option value="VIII">Semester VIII</option>
         </select>
       </label>
-      <p id="type-description" class="subject-description">Theory assessment · internal /40 + end-semester theory /60</p>
+      <div id="custom-profile-fields" class="custom-profile-fields" hidden>
+        <label>L<input type="number" min="0" step="1" data-ltpc="L" aria-label="Lecture hours"></label>
+        <label>T<input type="number" min="0" step="1" data-ltpc="T" aria-label="Tutorial hours"></label>
+        <label>P<input type="number" min="0" step="1" data-ltpc="P" aria-label="Practical hours"></label>
+        <label>C<input type="number" min="0" step="1" data-ltpc="C" aria-label="Course credits"></label>
+        <span class="custom-weight-label">Set each active component weight; all weights must total 100%.</span>
+        <div id="custom-weight-fields" class="custom-weight-fields" aria-label="Custom assessment component weights"></div>
+        <span id="custom-weight-total" class="custom-weight-total" aria-live="polite"></span>
+      </div>
+      <p id="type-description" class="subject-description">Choose an LTPC profile. The curriculum subject list does not contain LTPC values, so select its profile separately.</p>
     </section>
 
     <nav class="tool-tabs" aria-label="Student tools">
@@ -133,10 +149,10 @@
           </select>
         </div>
         <div id="target-result" class="target-result" aria-live="polite"></div>
-        <p class="target-footnote">Estimates assume your entered assessment marks are accurate. LOT shows the required mark if your two end-semester scores are equal; a different theory/lab split may also reach the target.</p>
+        <p class="target-footnote">Estimates assume your entered internal marks are accurate and ESE scores are equal when both theory and lab apply.</p>
         <button type="button" class="button button-quiet target-link" data-tab="calculator">← Enter or update assessment marks</button>
       </div>
-      <section class="card info-card"><strong>How this estimate works</strong><p>The planner uses your current assessment marks and exact grade thresholds. For LOT, it assumes equal ESE theory and lab marks when it calculates the target score for each exam. For a zero credit paper, it shows the combined CAT and quiz marks needed out of 200. The result is a planning estimate, not an official grade.</p></section>
+      <section class="card info-card"><strong>How this estimate works</strong><p>The planner uses the selected LTPC profile, internal assessment marks, and exact grade thresholds. When theory and lab exams both apply, it assumes equal ESE marks; a different theory/lab split may also reach the target. The result is a planning estimate, not an official grade.</p></section>
     </section>
 
     <section id="gpa-panel" class="tool-panel" hidden>
