@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const MAX = {cat1:75,cat2:75,quizzes:50,labInternal:100,model:25,eseTheory:100,eseLab:100};
+  const MAX = {cat1:75,cat2:75,quizzes:50,labInternal:75,model:25,eseTheory:100,eseLab:100};
   const PROFILES = {
     "1-0-6-5":{L:1,T:0,P:6,C:5,theoryWeight:0,labWeight:50},
     "1-0-4-3":{L:1,T:0,P:4,C:3,theoryWeight:0,labWeight:50},
@@ -237,12 +237,12 @@
       {title:"Internal assessment",hint:fieldProfile.custom
         ?weightHint(internalKeys)
         :fieldProfile.subjectType==="lab"
-          ?"Lab Internal (75%) + Model (25%) · 50% of final mark" 
+          ?"Lab Internal (75 marks) + Model (25 marks) · 50% of final mark" 
           :fieldProfile.P===0
             ?"2 CATs (75%) + 1 quiz (25%) · 40% of final mark"
             :fieldProfile.C===1
               ?"1 CAT (75%) + 1 quiz (25%) · 50% of final mark"
-              :"Theory: 2 CATs (75%) + 1 quiz (25%) + Lab: internal (75%) + model (25%) · 50% total",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""},
+              :"Theory: 2 CATs (75 each) + 1 quiz (50) · 25% + Lab: internal (75) + model (25) · 25%",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""},
       {title:"End-semester examination",hint:fieldProfile.subjectType==="lab"?"Lab ESE 50%":`Theory ${weights.eseTheory||0}% + Lab ${weights.eseLab||0}%`,fields:eseKeys,weightGroup:fieldProfile.custom?"ese":""}
     ].filter(group=>group.fields.length);
     $("#assessment-fields").innerHTML=groups.map(group=>`
@@ -272,7 +272,7 @@
       ?profile.custom
         ?`${profileLabel(profile)} · component weights total 100%.`
         :profile.subjectType==="lab"
-          ?"Lab only · Lab Internal 75% + Model 25% internally, with 50% external lab assessment"
+          ?"Lab only · Lab Internal (75 marks) + Model (25 marks) internally, with 50% external lab assessment"
           :profile.P===0
             ?`${profileLabel(profile)} · Internal 40% + External 60% theory · Final mark /100`
             :`${profileLabel(profile)} · Internal 50% + ESE ${profile.theoryWeight}% theory and ${profile.labWeight}% lab · Final mark /100`
