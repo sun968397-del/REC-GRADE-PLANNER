@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const MAX = {cat1:75,cat2:75,quizzes:50,eseTheory:100,eseLab:100};
+  const MAX = {cat1:75,cat2:75,quizzes:50,labInternal:100,model:25,eseTheory:100,eseLab:100};
   const PROFILES = {
     "1-0-6-5":{L:1,T:0,P:6,C:5,theoryWeight:0,labWeight:50},
     "1-0-4-3":{L:1,T:0,P:4,C:3,theoryWeight:0,labWeight:50},
@@ -15,41 +15,54 @@
     cat1:["CAT 1","Internal assessment"],
     cat2:["CAT 2","Internal assessment"],
     quizzes:["Quiz","Internal assessment"],
+    labInternal:["Lab Internal","Lab internal assessment"],
+    model:["Model Exam","Lab internal assessment"],
     eseTheory:["End Semester Theory","End-semester examination"],
     eseLab:["End Semester Lab","End-semester examination"]
   };
   const SUBJECTS = [
-    {semester:"I",code:"HS23111",name:"Technical Communication I",credits:2},
-    {semester:"I",code:"MA23116",name:"Mathematical Foundations for AI",credits:4},
-    {semester:"I",code:"GE23117",name:"Heritage of Tamils",credits:1},
-    {semester:"I",code:"PH23132",name:"Physics for Information Science",credits:4},
-    {semester:"I",code:"GE23131",name:"Programming using C",credits:4},
-    {semester:"I",code:"EE23133",name:"Basic Electrical and Electronics Engineering",credits:4},
-    {semester:"II",code:"MA23214",name:"Probability and Inferential Statistics",credits:4},
-    {semester:"II",code:"GE23217",name:"Tamils and Technology",credits:1},
-    {semester:"II",code:"GE23111",name:"Engineering Graphics",credits:4},
-    {semester:"II",code:"IT23231",name:"Digital Principles and Computer Architecture",credits:4},
-    {semester:"II",code:"CS23231",name:"Data Structures",credits:5},
-    {semester:"III",code:"MA23313",name:"Discrete Mathematics for AI",credits:4},
-    {semester:"III",code:"AI23231",name:"Principles of Artificial Intelligence",credits:4},
-    {semester:"III",code:"CS23331",name:"Design and Analysis of Algorithms",credits:4},
-    {semester:"III",code:"CS23332",name:"Database Management Systems",credits:5},
-    {semester:"III",code:"CS23333",name:"Object Oriented Programming Using JAVA",credits:4},
-    {semester:"IV",code:"MA23434",name:"Optimization Techniques for AI",credits:4},
-    {semester:"IV",code:"AI23331",name:"Fundamentals of Machine Learning",credits:4},
-    {semester:"IV",code:"AI23431",name:"Web Technology and Mobile Application",credits:3},
-    {semester:"IV",code:"AD23431",name:"Statistical Analysis and Computing",credits:3},
-    {semester:"IV",code:"CS23431",name:"Operating Systems",credits:5},
-    {semester:"IV",code:"CS23432",name:"Software Construction",credits:4},
-    {semester:"V",code:"AD23531",name:"Big Data Architecture",credits:4},
-    {semester:"V",code:"AD23532",name:"Principles of Data Science",credits:4},
-    {semester:"V",code:"AI23531",name:"Deep Learning",credits:4},
-    {semester:"V",code:"CS23532",name:"Computer Networks",credits:5},
-    {semester:"VI",code:"AD23631",name:"Data Privacy and Security",credits:4},
-    {semester:"VI",code:"AD23632",name:"Framework for Data and Visual Analytics",credits:4},
-    {semester:"VI",code:"AD23633",name:"Generative AI",credits:3},
-    {semester:"VII",code:"AD23731",name:"Foundations of Agentic AI",credits:3},
-    {semester:"VII",code:"CS23633",name:"Cloud Computing",credits:3}
+    {semester:"I",code:"HS23111",name:"Technical Communication I",credits:2,L:2,T:2,P:0,C:2},
+    {semester:"I",code:"MA23116",name:"Mathematical Foundations for AI",credits:4,L:3,T:1,P:0,C:4},
+    {semester:"I",code:"GE23117",name:"Heritage of Tamils",credits:1,L:1,T:0,P:0,C:1},
+    {semester:"I",code:"PH23132",name:"Physics for Information Science",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"I",code:"GE23131",name:"Programming using C",credits:4,L:1,T:0,P:6,C:4},
+    {semester:"I",code:"EE23133",name:"Basic Electrical and Electronics Engineering",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"II",code:"MA23214",name:"Probability and Inferential Statistics",credits:4,L:3,T:1,P:0,C:4},
+    {semester:"II",code:"GE23217",name:"Tamils and Technology",credits:1,L:1,T:0,P:0,C:1},
+    {semester:"II",code:"GE23111",name:"Engineering Graphics",credits:4,L:2,T:0,P:4,C:4},
+    {semester:"II",code:"IT23231",name:"Digital Principles and Computer Architecture",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"II",code:"CS23231",name:"Data Structures",credits:5,L:3,T:0,P:4,C:5},
+    {semester:"III",code:"MA23313",name:"Discrete Mathematics for AI",credits:4,L:3,T:1,P:0,C:4},
+    {semester:"III",code:"AI23231",name:"Principles of Artificial Intelligence",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"III",code:"CS23331",name:"Design and Analysis of Algorithms",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"III",code:"CS23332",name:"Database Management Systems",credits:5,L:3,T:0,P:4,C:5},
+    {semester:"III",code:"CS23333",name:"Object Oriented Programming Using JAVA",credits:4,L:1,T:0,P:6,C:4},
+    {semester:"IV",code:"MA23434",name:"Optimization Techniques for AI",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"IV",code:"AI23331",name:"Fundamentals of Machine Learning",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"IV",code:"AI23431",name:"Web Technology and Mobile Application",credits:3,L:1,T:0,P:4,C:3},
+    {semester:"IV",code:"AD23431",name:"Statistical Analysis and Computing",credits:3,L:2,T:0,P:2,C:3},
+    {semester:"IV",code:"CS23431",name:"Operating Systems",credits:5,L:3,T:0,P:4,C:5},
+    {semester:"IV",code:"CS23432",name:"Software Construction",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"V",code:"AD23531",name:"Big Data Architecture",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"V",code:"AD23532",name:"Principles of Data Science",credits:4,L:2,T:0,P:4,C:4},
+    {semester:"V",code:"AI23531",name:"Deep Learning",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"V",code:"CS23532",name:"Computer Networks",credits:5,L:3,T:0,P:4,C:5},
+    {semester:"VI",code:"AD23631",name:"Data Privacy and Security",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"VI",code:"AD23632",name:"Framework for Data and Visual Analytics",credits:4,L:3,T:0,P:2,C:4},
+    {semester:"VI",code:"AD23633",name:"Generative AI",credits:3,L:2,T:0,P:2,C:3},
+    {semester:"VII",code:"AD23731",name:"Foundations of Agentic AI",credits:3,L:1,T:0,P:4,C:3},
+    {semester:"VII",code:"CS23633",name:"Cloud Computing",credits:3,L:2,T:0,P:2,C:3},
+    {semester:"I",code:"GE23123",name:"Engineering Practices: Electrical, Electronics and Computer Systems",credits:2,L:0,T:0,P:4,C:2,subjectType:"lab"},
+    {semester:"II",code:"HS23221",name:"Technical Communication II",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
+    {semester:"II",code:"HS23222",name:"English for Professional Competence",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
+    {semester:"II",code:"CS23221",name:"Python Programming Lab",credits:2,L:0,T:0,P:4,C:2,subjectType:"lab"},
+    {semester:"IV",code:"GE23421",name:"Soft Skills I",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
+    {semester:"V",code:"GE23521",name:"Soft Skills II",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
+    {semester:"VI",code:"GE23627",name:"Design Thinking and Innovation",credits:2,L:0,T:0,P:4,C:2,subjectType:"lab"},
+    {semester:"VI",code:"GE23621",name:"Problem Solving Techniques",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
+    {semester:"VI",code:"AD23621",name:"Internship",credits:3,L:0,T:0,P:6,C:3,subjectType:"lab"},
+    {semester:"VII",code:"AD23722",name:"Project Phase I",credits:4,L:0,T:0,P:8,C:4,subjectType:"lab"},
+    {semester:"VIII",code:"AD23822",name:"Project Phase II",credits:4,L:0,T:0,P:8,C:4,subjectType:"lab"}
   ];
   const GPA_SUBJECTS = [
     ...SUBJECTS.map(subject=>({...subject,id:subject.code})),
@@ -77,7 +90,7 @@
   const TARGETS = {"S":91,"A+":81,A:71,"B+":66,B:61,"C+":56,C:50};
   const GRADES = ["S","A+","A","B+","B","C+","C","U"];
   const REC_GRADE_POINTS = Object.freeze({S:"10","A+":"9",A:"8","B+":"7",B:"6.5","C+":"6",C:"5",U:"0"});
-  const state = {profileId:"",marks:{},absent:false,invalid:new Set(),customWeightProfileKey:"",customWeights:{}};
+  const state = {profileId:"",subjectType:"",marks:{},absent:false,invalid:new Set(),customWeightProfileKey:"",customWeights:{}};
   const gpa = {
     points:{...REC_GRADE_POINTS},
     scaleMax:"10",
@@ -102,16 +115,26 @@
     if(total>=50)return "C";
     return "U";
   }
-  function componentKeysForCredit(credits) {
+  function componentKeysForCredit(credits, practical=0) {
     if(credits===0)return ["cat1","cat2","quizzes"];
+    if(practical===0)return ["cat1","cat2","quizzes","eseTheory"];
     if(credits===1)return ["cat1","quizzes","eseLab"];
-    return ["cat1","cat2","quizzes","eseTheory","eseLab"];
+    return ["cat1","cat2","quizzes","labInternal","model","eseTheory","eseLab"];
+  }
+  function componentKeysForProfile(profile) {
+    if(!profile)return [];
+    if(profile.zeroCredit)return ["cat1","cat2","quizzes"];
+    if(profile.subjectType==="lab")return ["labInternal","model","eseLab"];
+    if(profile.P===0||profile.practical===0)return ["cat1","cat2","quizzes","eseTheory"];
+    if(profile.C===1)return ["cat1","quizzes","eseLab"];
+    return ["cat1","cat2","quizzes","labInternal","model","eseTheory","eseLab"];
   }
   function defaultCustomWeights(profile) {
     if(profile.C===0)return {cat1:37.5,cat2:37.5,quizzes:25};
     if(profile.C===1)return {cat1:37.5,quizzes:12.5,eseLab:50};
+    if(profile.P===0)return {cat1:15,cat2:15,quizzes:10,eseTheory:60};
     const preset=PROFILES[`${profile.L}-${profile.T}-${profile.P}-${profile.C}`];
-    return {cat1:18.75,cat2:18.75,quizzes:12.5,eseTheory:preset?.theoryWeight??25,eseLab:preset?.labWeight??25};
+    return {cat1:9.375,cat2:9.375,quizzes:6.25,labInternal:18.75,model:6.25,eseTheory:preset?.theoryWeight??25,eseLab:preset?.labWeight??25};
   }
   function customBaseProfile() {
     const read=key=>document.querySelector(`[data-ltpc="${key}"]`).value;
@@ -127,16 +150,24 @@
   }
   function componentWeights(profile) {
     if(profile.custom)return profile.weights;
+    if(profile.subjectType==="lab")return {labInternal:37.5,model:12.5,eseLab:50,cat1:0,cat2:0,quizzes:0,eseTheory:0};
+    if(profile.P===0)return {cat1:15,cat2:15,quizzes:10,eseTheory:60,eseLab:0};
+    if(profile.C===1)return {cat1:37.5,cat2:0,quizzes:12.5,labInternal:0,model:0,eseTheory:0,eseLab:50};
     return {
-      cat1:profile.C===1?37.5:18.75,
-      cat2:profile.C===1?0:18.75,
-      quizzes:profile.C===1?12.5:12.5,
+      cat1:9.375,
+      cat2:9.375,
+      quizzes:6.25,
+      labInternal:18.75,
+      model:6.25,
       eseTheory:profile.theoryWeight,
       eseLab:profile.labWeight
     };
   }
   function internalComponentKeys(profile) {
-    return profile.C===1?["cat1","quizzes"]:["cat1","cat2","quizzes"];
+    if(profile.subjectType==="lab")return ["labInternal","model"];
+    if(profile.P===0||profile.practical===0)return ["cat1","cat2","quizzes"];
+    if(profile.C===1)return ["cat1","quizzes"];
+    return ["cat1","cat2","quizzes","labInternal","model"];
   }
   function weightTotalText(weights,keys) {
     const values=keys.map(key=>weights[key]);
@@ -144,11 +175,14 @@
     return `Active weights: ${numberFormat(values.reduce((sum,value)=>sum+Number(value),0))}% / 100%`;
   }
   function selectedProfile() {
-    if(state.profileId==="ZCP")return {L:0,T:0,P:0,C:0,theoryWeight:0,labWeight:0,zeroCredit:true};
+    if(state.subjectType==="ZCP"||state.profileId==="ZCP")return {L:0,T:0,P:0,C:0,theoryWeight:0,labWeight:0,zeroCredit:true};
+    if(state.subjectType==="theory")return {L:0,T:0,P:0,C:0,theoryWeight:60,labWeight:0,subjectType:"theory"};
+    if(state.subjectType==="lab")return {L:0,T:0,P:0,C:0,theoryWeight:0,labWeight:50,subjectType:"lab"};
+    if(state.subjectType!=="lot")return null;
     if(state.profileId!=="custom")return PROFILES[state.profileId]||null;
     const base=customBaseProfile();
     if(!base)return null;
-    const keys=componentKeysForCredit(base.C),weights={};
+    const keys=componentKeysForProfile(base),weights={};
     for(const key of keys) {
       const value=state.customWeights[key];
       if(value===""||!Number.isFinite(Number(value))||Number(value)<0||Number(value)>100)return null;
@@ -161,13 +195,15 @@
     return {...base,weights,theoryWeight,labWeight,internalWeight,eseWeight};
   }
   function profileLabel(profile=selectedProfile()) {
+    if(profile?.subjectType==="lab")return "Lab only";
+    if(profile?.subjectType==="theory")return "Theory";
     if(profile?.zeroCredit)return profile.custom?`L${profile.L} · T${profile.T} · P${profile.P} · C0 · Zero credit`:"Zero Credit Paper (ZCP)";
     if(!profile)return "Custom LTPC profile";
     return `L${profile.L} · T${profile.T} · P${profile.P} · C${profile.C}`;
   }
   function fieldKeys(profile=selectedProfile()) {
     if(!profile)return [];
-    const keys=componentKeysForCredit(profile.C);
+    const keys=componentKeysForProfile(profile);
     return keys.filter(key=>!key.startsWith("ese")||componentWeights(profile)[key]>0);
   }
   function calculate(marks,profile) {
@@ -198,8 +234,16 @@
     const groups=!fieldProfile?[]:fieldProfile.zeroCredit?[
       {title:"Zero credit paper assessment",hint:fieldProfile.custom?weightHint(internalKeys):"CAT 1 (75) + CAT 2 (75) + quiz (50) · 200 marks",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""}
     ]:[
-      {title:"Internal assessment",hint:fieldProfile.custom?weightHint(internalKeys):fieldProfile.C===1?"1 CAT (75%) + 1 quiz (25%) · 50% of final mark":"2 CATs (75%) + 1 quiz (25%) · 50% of final mark",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""},
-      {title:"End-semester examination",hint:`Theory ${weights.eseTheory||0}% + Lab ${weights.eseLab||0}%`,fields:eseKeys,weightGroup:fieldProfile.custom?"ese":""}
+      {title:"Internal assessment",hint:fieldProfile.custom
+        ?weightHint(internalKeys)
+        :fieldProfile.subjectType==="lab"
+          ?"Lab Internal (75%) + Model (25%) · 50% of final mark" 
+          :fieldProfile.P===0
+            ?"2 CATs (75%) + 1 quiz (25%) · 40% of final mark"
+            :fieldProfile.C===1
+              ?"1 CAT (75%) + 1 quiz (25%) · 50% of final mark"
+              :"Theory: 2 CATs (75%) + 1 quiz (25%) + Lab: internal (75%) + model (25%) · 50% total",fields:internalKeys,weightGroup:fieldProfile.custom?"internal":""},
+      {title:"End-semester examination",hint:fieldProfile.subjectType==="lab"?"Lab ESE 50%":`Theory ${weights.eseTheory||0}% + Lab ${weights.eseLab||0}%`,fields:eseKeys,weightGroup:fieldProfile.custom?"ese":""}
     ].filter(group=>group.fields.length);
     $("#assessment-fields").innerHTML=groups.map(group=>`
       <section class="assessment-group">
@@ -214,17 +258,25 @@
     const custom=state.profileId==="custom";
     $("#custom-profile-fields").hidden=!custom;
     const weightFields=$("#custom-weight-fields");
-    const weightNames={cat1:"CAT 1",cat2:"CAT 2",quizzes:"Quiz",eseTheory:"Theory ESE",eseLab:"Lab ESE"};
-    weightFields.innerHTML=custom&&baseProfile
-      ?componentKeysForCredit(baseProfile.C).map(key=>`<label>${weightNames[key]} %<input type="number" min="0" max="100" step="0.01" value="${esc(state.customWeights[key]??"")}" data-custom-weight="${key}" aria-label="${weightNames[key]} weight percent"></label>`).join("")
+    const weightNames={cat1:"CAT 1",cat2:"CAT 2",quizzes:"Quiz",labInternal:"Lab Internal",model:"Model",eseTheory:"Theory ESE",eseLab:"Lab ESE"};
+    weightFields.innerHTML=custom
+      ?baseProfile
+        ?componentKeysForProfile(baseProfile).map(key=>`<label>${weightNames[key]} %<input type="number" min="0" max="100" step="0.01" value="${esc(state.customWeights[key]??"")}" data-custom-weight="${key}" aria-label="${weightNames[key]} weight percent"></label>`).join("")
+        :'<p class="custom-weight-prompt">Enter L, T, P, and C above to display the applicable component weight fields.</p>'
       :"";
-    $("#custom-weight-total").textContent=custom&&baseProfile?weightTotalText(state.customWeights,componentKeysForCredit(baseProfile.C)):"Enter whole-number L/T/P/C values to set component weights.";
+    $("#custom-weight-total").textContent=custom&&baseProfile?weightTotalText(state.customWeights,componentKeysForProfile(baseProfile)):"Enter whole-number L/T/P/C values to set component weights.";
     const profileValid=Boolean(profile);
     $("#type-description").textContent=profile?.zeroCredit
       ?profile.custom?`${profileLabel(profile)} · component weights total 100%; no ESE applies.`:"Zero credit paper · CAT 1 + CAT 2 + quiz /200, converted to a final mark /100; no ESE applies."
       :profileValid
-      ?profile.custom?`${profileLabel(profile)} · component weights total 100%.`:`${profileLabel(profile)} · Internal 50% + ESE ${profile.theoryWeight}% theory and ${profile.labWeight}% lab · Final mark /100`
-      :custom?baseProfile?"Set active component weights to total 100%.":"Enter whole-number L/T/P/C values to configure weights.":"Select an LTPC profile.";
+      ?profile.custom
+        ?`${profileLabel(profile)} · component weights total 100%.`
+        :profile.subjectType==="lab"
+          ?"Lab only · Lab Internal 75% + Model 25% internally, with 50% external lab assessment"
+          :profile.P===0
+            ?`${profileLabel(profile)} · Internal 40% + External 60% theory · Final mark /100`
+            :`${profileLabel(profile)} · Internal 50% + ESE ${profile.theoryWeight}% theory and ${profile.labWeight}% lab · Final mark /100`
+      :custom?baseProfile?"Set active component weights to total 100%.":"Enter whole-number L/T/P/C values to configure weights.":"Select a subject type.";
     $("#internal-label").textContent=fieldProfile?.zeroCredit&&!fieldProfile.custom?"Assessment marks /200":`Internal contribution /${profile?.internalWeight??(fieldProfile?displayedInternalWeight:50)}`;
     $("#external-label").textContent=fieldProfile?.zeroCredit&&!fieldProfile.custom?"Converted marks /100":`End-semester contribution /${profile?.eseWeight??(fieldProfile?displayedEseWeight:50)}`;
     $("#scale-description").textContent=fieldProfile&&(fieldProfile.zeroCredit||displayedEseWeight===0)
@@ -249,6 +301,22 @@
     manual.hidden=!isManual;
     if(isManual){manual.focus();renderResult();return;}
     manual.value="";
+    const subject=SUBJECTS.find(item=>item.code===picker.value);
+    if(subject) {
+      const key=`${subject.L}-${subject.T}-${subject.P}-${subject.C}`;
+      const type=subject.subjectType==="lab"?"lab":subject.P===0?"theory":"lot";
+      state.subjectType=type;
+      $("#subject-type").value=type;
+      $("#ltpc-profile").hidden=type!="lot";
+      if(type==="lot") {
+        state.profileId=PROFILES[key]?key:"custom";
+        $("#ltpc-profile").value=PROFILES[key]?key:"";
+      } else {
+        state.profileId="";
+        $("#ltpc-profile").value="";
+      }
+    }
+    renderFields();
     renderResult();
   }
   function subjectLabel() {
@@ -526,6 +594,15 @@
   });
   $("#subject-picker").addEventListener("change",updateSelectedSubject);
   $("#subject-type").addEventListener("change",event=>{
+    state.subjectType=event.target.value;
+    state.profileId="";
+    $("#ltpc-profile").hidden=event.target.value!=="lot";
+    $("#ltpc-profile").value="";
+    if(event.target.value==="lot")$("#ltpc-profile").hidden=false;
+    state.invalid.clear();
+    renderFields();renderResult();
+  });
+  $("#ltpc-profile").addEventListener("change",event=>{
     state.profileId=event.target.value;
     state.invalid.clear();
     renderFields();renderResult();
@@ -536,8 +613,8 @@
       state.customWeights[weightInput.dataset.customWeight]=weightInput.value===""?"":Number(weightInput.value);
       const base=customBaseProfile();
       if(base) {
-        const keys=componentKeysForCredit(base.C),internalKeys=internalComponentKeys(base);
-        const weightNames={cat1:"CAT 1",cat2:"CAT 2",quizzes:"Quiz",eseTheory:"Theory ESE",eseLab:"Lab ESE"};
+        const keys=componentKeysForProfile(base),internalKeys=internalComponentKeys(base);
+        const weightNames={cat1:"CAT 1",cat2:"CAT 2",quizzes:"Quiz",labInternal:"Lab Internal",model:"Model",eseTheory:"Theory ESE",eseLab:"Lab ESE"};
         const internalWeight=internalKeys.reduce((sum,key)=>sum+(Number(state.customWeights[key])||0),0);
         const eseWeight=(Number(state.customWeights.eseTheory)||0)+(Number(state.customWeights.eseLab)||0);
         $("#custom-weight-total").textContent=weightTotalText(state.customWeights,keys);
@@ -576,7 +653,8 @@
   $("#sample-button").addEventListener("click",()=>{
     const profile=selectedProfile();
     if(!profile)return;
-    state.marks=profile.C===1?{cat1:72,quizzes:45,eseLab:90}:{cat1:72,cat2:68,quizzes:45};
+    if(profile.subjectType==="lab")state.marks={labInternal:82,model:21,eseLab:90};
+    else state.marks=profile.C===1?{cat1:72,quizzes:45,eseLab:90}:{cat1:72,cat2:68,quizzes:45};
     if(profile.theoryWeight)state.marks.eseTheory=90;
     if(profile.labWeight)state.marks.eseLab=93;
     state.absent=false;state.invalid.clear();
