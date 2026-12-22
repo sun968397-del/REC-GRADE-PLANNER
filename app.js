@@ -511,7 +511,7 @@
       <div class="gpa-grid">
         <section class="gpa-card semester-card">
           <div class="feature-card-heading"><div><span class="section-kicker">THIS SEMESTER</span><h3>Course grades &amp; credits</h3></div><span class="credit-cap">Curriculum credits auto-fill</span></div>
-          <p class="gpa-helper">Choose a subject from Semesters I–VIII. Credits fill from the curriculum; choose Other for a custom course. Non-credit courses are excluded from GPA and CGPA.</p>
+          <p class="gpa-helper">Choose a subject from Semesters I–VIII. Credits fill from the curriculum; choose Other for a custom course. Non-credit courses and U-grade courses are excluded from GPA and CGPA.</p>
           <div class="course-headings"><span>SUBJECT</span><span>GRADE</span><span>CREDITS</span><span></span></div>
           <div id="course-rows">${gpa.courses.map(gpaRow).join("")}</div>
           <button type="button" class="add-course" id="add-course">＋ Add another course</button>
@@ -532,6 +532,7 @@
     $("#semester-scale").textContent=Number.isFinite(maximum)&&maximum>0?Number(maximum.toFixed(2)).toString():"—";
     $("#cumulative-scale").textContent=Number.isFinite(maximum)&&maximum>0?Number(maximum.toFixed(2)).toString():"—";
     const selected=gpa.courses.map((course,index)=>({course,index})).filter(({course})=>(course.subjectId&&course.subjectId!=="__custom__")||course.grade||course.credits!==""||course.name.trim());
+    const hasFailedCourses=selected.some(({course})=>course.grade==="U");
     const previousGpa=gpa.previousGpa===""?null:Number(gpa.previousGpa);
     const previousCredits=gpa.previousCredits===""?null:Number(gpa.previousCredits);
     if(!selected.length&&previousGpa===null&&previousCredits===null) {
@@ -540,11 +541,12 @@
     }
     let invalid="";
     if((previousGpa===null)!==(previousCredits===null))invalid="Enter both previous CGPA and completed credits, or leave both blank.";
-    if(selected.some(({course})=>course.grade&&Number(course.credits)!==0)&&(!Number.isFinite(maximum)||maximum<=0))invalid="Enter your institution’s maximum grade-point value before calculating.";
+    if(selected.some(({course})=>course.grade&&course.grade!=="U"&&Number(course.credits)!==0)&&(!Number.isFinite(maximum)||maximum<=0))invalid="Enter your institution’s maximum grade-point value before calculating.";
     if(previousGpa!==null&&(!Number.isFinite(previousGpa)||previousGpa<0||(Number.isFinite(maximum)&&maximum>0&&previousGpa>maximum)))invalid=`Previous CGPA must be between 0 and ${Number.isFinite(maximum)&&maximum>0?maximum:"your scale maximum"}.`;
     if(previousCredits!==null&&(!Number.isFinite(previousCredits)||previousCredits<=0))invalid="Completed credits must be greater than zero.";
     let qualityPoints=0,credits=0,missingScale=[];
     for(const {course,index} of selected) {
+      if(course.grade==="U")continue;
       const courseCredits=course.credits===""?NaN:Number(course.credits);
       if(courseCredits===0)continue;
       if(!Number.isFinite(courseCredits)||courseCredits<=0||courseCredits>10){invalid=invalid||`Enter credits greater than 0 and no more than 10 for course ${index+1}.`;continue;}
@@ -553,7 +555,7 @@
       if(!Number.isFinite(point)||point<0||!Number.isFinite(maximum)||maximum<=0||point>maximum){missingScale.push(course.grade);continue;}
       qualityPoints+=courseCredits*point;credits+=courseCredits;
     }
-    creditsNode.textContent=credits?Number(credits.toFixed(2)).toString():"—";
+    creditsNode.textContent=credits?Number(credits.toFixed(2)).toString():hasFailedCourses?"0":"—";
     if(invalid){semesterNode.textContent="—";cgpaNode.textContent="—";totalCreditsNode.textContent="—";status.textContent=invalid;status.className="gpa-status gpa-error";return;}
     if(missingScale.length){semesterNode.textContent="—";cgpaNode.textContent="—";totalCreditsNode.textContent="—";status.textContent=`Enter valid grade points from 0 to ${Number.isFinite(maximum)&&maximum>0?maximum:"your scale maximum"} for ${[...new Set(missingScale)].join(", ")} in the mapping above.`;status.className="gpa-status gpa-error";return;}
     if(!credits) {
@@ -564,9 +566,12 @@
         status.textContent=selected.some(({course})=>Number(course.credits)===0)
           ?"Non-credit subjects are excluded. Showing your previous CGPA only; add credit-bearing courses to update it."
           :"Showing your previous CGPA only. Add this semester’s course grades and credits to update it.";
+        if(hasFailedCourses)status.textContent=`U-grade courses are excluded. ${status.textContent}`;
       } else {
         cgpaNode.textContent="—";totalCreditsNode.textContent="—";
-        status.textContent=selected.some(({course})=>Number(course.credits)===0)
+        status.textContent=hasFailedCourses
+          ?"U-grade courses are excluded from GPA and CGPA. Add a passed course with credits to calculate."
+          :selected.some(({course})=>Number(course.credits)===0)
           ?"Non-credit subjects are excluded. Add at least one credit-bearing course to calculate GPA."
           :"Add at least one graded course with credits to calculate GPA.";
       }
@@ -577,6 +582,7 @@
     semesterNode.textContent=semester.toFixed(2);cgpaNode.textContent=cumulative.toFixed(2);
     totalCreditsNode.textContent=Number((credits+(previousCredits||0)).toFixed(2)).toString();
     status.textContent=previousGpa===null?"CGPA matches this semester GPA until previous-semester details are added.":"CGPA combines the previous CGPA with this semester’s course credits.";
+    if(hasFailedCourses)status.textContent=`U-grade courses are excluded. ${status.textContent}`;
     status.className="gpa-status";
   }
   function setActiveTab(tab) {
