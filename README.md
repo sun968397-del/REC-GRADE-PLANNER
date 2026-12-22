@@ -14,11 +14,13 @@ A private, single-page grade calculator, target-grade planner, and GPA/CGPA calc
 7. In **GPA & CGPA**, choose curriculum subjects and grades. Credits fill automatically; custom courses can be entered manually. REC grade points are prefilled and editable.
 8. Copy or print the current result if you want to keep a personal copy.
 
-The GPA dropdown includes the 51 curriculum entries shown for Semesters I–VIII in pages 5–8 of the R2023 curriculum PDF. Zero-credit courses are excluded from GPA and CGPA.
+The GPA dropdown includes the 51 curriculum entries shown for Semesters I–VIII in pages 5–8 of the R2023 curriculum PDF. Zero-credit courses and courses with a U grade are excluded from GPA and CGPA; a U-grade course contributes neither grade points nor credits.
 
 ## LTPC calculation rules
 
 The curriculum now separates theory subjects from lab-oriented theory subjects. Theory subjects use 40% internal assessment and 60% external assessment. Lab-oriented theory subjects use 50% internal assessment and 50% external assessment, with internal marks split between theory CAT/quiz work and lab internal/model work. For lab-oriented theory, Lab Internal is marked out of 75 and Model Exam out of 25; together they contribute 25 marks to the final grade. Full marks in CAT 1, CAT 2, quiz, Lab Internal, and Model Exam therefore give 50/50 internal marks.
+
+Curriculum entries classified as **Lab only** use CAT 1, CAT 2, quiz, Lab Internal, Model, and Lab ESE assessment components. They do not use Theory ESE; internal CAT/quiz and lab work contribute 25% each, and Lab ESE contributes 50% of the final mark.
 
 **One-credit courses**
 
@@ -53,4 +55,4 @@ Negative component marks and marks above these maxima are rejected: CAT 1/2 75, 
 
 The target planner uses the current internal contribution and selected profile. When both theory and lab exams apply, it estimates the required mark assuming equal ESE marks. For ZCP, it shows the combined assessment marks needed out of 200. It is an estimate, not an official grade.
 
-Semester GPA is `Σ(course credits × course grade point) ÷ Σ(course credits)`. For CGPA, optionally provide both your previous CGPA and previously completed credits; CGPA then combines their quality points with this semester. Grade points and course information exist only for the current page session.
+Semester GPA is `Σ(passed course credits × course grade point) ÷ Σ(passed course credits)`. U-grade courses and zero-credit courses do not contribute to either sum. For CGPA, optionally provide both your previous CGPA and previously completed credits; CGPA then combines their quality points with this semester. Grade points and course information exist only for the current page session.
