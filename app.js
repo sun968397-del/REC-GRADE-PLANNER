@@ -66,7 +66,7 @@
   ];
   const GPA_SUBJECTS = [
     ...SUBJECTS.map(subject=>({...subject,id:subject.code})),
-    {id:"GE23123",semester:"I",code:"GE23123",name:"Engineering Practices: Electrical, Electronics and Computer Systems",credits:2},
+    {id:"GE23123",semester:"I",code:"GE23122",name:"Engineering Practices: Electrical, Electronics and Computer Systems",credits:1},
     {id:"MC23111",semester:"I",code:"MC23111",name:"Indian Constitution and Freedom Movement",credits:0},
     {id:"HS23221-HS23222",semester:"II",code:"HS23221 / HS23222",name:"Technical Communication II / English for Professional Competence",credits:1},
     {id:"CS23221",semester:"II",code:"CS23221",name:"Python Programming Lab",credits:2},
