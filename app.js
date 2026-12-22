@@ -52,7 +52,7 @@
     {semester:"VI",code:"AD23633",name:"Generative AI",credits:3,L:2,T:0,P:2,C:3},
     {semester:"VII",code:"AD23731",name:"Foundations of Agentic AI",credits:3,L:1,T:0,P:4,C:3},
     {semester:"VII",code:"CS23633",name:"Cloud Computing",credits:3,L:2,T:0,P:2,C:3},
-    {semester:"I",code:"GE23123",name:"Engineering Practices: Electrical, Electronics and Computer Systems",credits:2,L:0,T:0,P:4,C:2,subjectType:"lab"},
+    {semester:"I",code:"GE23122",name:"Engineering Practices: Electrical, Electronics and Computer Systems",credits:2,L:0,T:0,P:4,C:1,subjectType:"lab"},
     {semester:"II",code:"HS23221",name:"Technical Communication II",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
     {semester:"II",code:"HS23222",name:"English for Professional Competence",credits:1,L:0,T:0,P:2,C:1,subjectType:"lab"},
     {semester:"II",code:"CS23221",name:"Python Programming Lab",credits:2,L:0,T:0,P:4,C:2,subjectType:"lablot"},
