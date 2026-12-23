@@ -335,3 +335,36 @@ body{color:#261b3b;background:radial-gradient(ellipse at 9% 0%,#f0e9ff 0,transpa
 .course-subject-fields select{height:44px;font-size:14px}
 }
 @media print{body{background:#fff}body[data-tab="gpa"] .subject-bar,body[data-tab="gpa"] .intro,body[data-tab="gpa"] .tool-tabs,body[data-tab="calculator"] .subject-bar,body[data-tab="calculator"] .intro,body[data-tab="calculator"] .tool-tabs,body[data-tab="target"] .subject-bar,body[data-tab="target"] .intro,body[data-tab="target"] .tool-tabs,.topbar,.page-footer,.no-print,.calculator-card,.scale-card,.target-link,.gpa-footer,.remove-course,.add-course{display:none!important}.page{width:100%;margin:0}.tool-panel{display:none!important}.tool-panel.active{display:block!important}.workspace{display:block}.results-column{display:block}.result-card,.gpa-card,.target-card,.gpa-score-card,.info-card{background:#fff!important;color:#111!important;border:1px solid #aaa!important;box-shadow:none!important;break-inside:avoid}.result-topline,.result-context,.grade-caption,.breakdown-row,.breakdown-row strong,.result-message,.gpa-score-card .section-kicker,.gpa-score-card>p,.gpa-score>span,.gpa-stat-row,.gpa-stat-row strong{color:#333!important}.grade-value,.total-display strong,.gpa-score strong,.target-metrics strong{color:#111!important}.result-breakdown,.gpa-divider,.gpa-stat-row{border-color:#aaa!important}.target-result{color:#111}.target-answer,.target-empty,.target-metrics>div,.gpa-status{background:#fff!important;border-color:#aaa!important}.target-answer strong,.target-answer p,.target-empty strong,.target-empty span{color:#111!important}.course-row input,.course-row select,.previous-inputs input,.point-field input{border:0!important;color:#111!important}.target-card,.gpa-card{margin-top:10px}body[data-tab="calculator"] .result-actions{display:none!important}.gpa-grid{grid-template-columns:1fr 1fr}.gpa-workspace{gap:8px}@page{margin:14mm}}
+
+/* SEO CONTENT SECTION */
+.seo-content {
+  max-width: 950px;
+  margin: 45px auto 30px;
+  padding: 25px;
+  line-height: 1.8;
+  color: inherit;
+}
+
+.seo-content h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.seo-content h3 {
+  font-size: 19px;
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+.seo-content p {
+  margin-bottom: 14px;
+  line-height: 1.8;
+}
+
+.seo-content ul {
+  padding-left: 24px;
+}
+
+.seo-content li {
+  margin-bottom: 7px;
+}
